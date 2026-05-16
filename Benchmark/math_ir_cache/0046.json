@@ -1,0 +1,79 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "car_cost",
+      "value": 32000,
+      "unit": "dollars",
+      "source": "cost of the car is $32,000"
+    },
+    {
+      "id": "down_payment",
+      "value": 8000,
+      "unit": "dollars",
+      "source": "down payment of $8,000"
+    },
+    {
+      "id": "loan_amount",
+      "value": 24000,
+      "unit": "dollars",
+      "source": "remaining amount after down payment"
+    },
+    {
+      "id": "monthly_payments",
+      "value": 48,
+      "unit": "months",
+      "source": "48 equal monthly payments"
+    },
+    {
+      "id": "interest_rate",
+      "value": 0.05,
+      "unit": "ratio",
+      "source": "interest equal to 5% of payment"
+    }
+  ],
+  "steps": [
+    {
+      "id": "loan_amount",
+      "op": "subtract",
+      "args": [
+        "car_cost",
+        "down_payment"
+      ],
+      "unit": "dollars",
+      "description": "calculate the loan amount needed"
+    },
+    {
+      "id": "monthly_payment_without_interest",
+      "op": "divide",
+      "args": [
+        "loan_amount",
+        "monthly_payments"
+      ],
+      "unit": "dollars",
+      "description": "calculate monthly payment without interest"
+    },
+    {
+      "id": "monthly_interest",
+      "op": "multiply",
+      "args": [
+        "monthly_payment_without_interest",
+        "interest_rate"
+      ],
+      "unit": "dollars",
+      "description": "calculate monthly interest on the payment"
+    },
+    {
+      "id": "total_monthly_payment",
+      "op": "add",
+      "args": [
+        "monthly_payment_without_interest",
+        "monthly_interest"
+      ],
+      "unit": "dollars",
+      "description": "calculate total monthly payment including interest"
+    }
+  ],
+  "target": "total_monthly_payment",
+  "answer_unit": "dollars"
+}

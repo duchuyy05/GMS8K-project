@@ -1,0 +1,79 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "sunscreen_per_application",
+      "value": 3,
+      "unit": "ounces",
+      "source": "needs 3 ounces of sunscreen each application"
+    },
+    {
+      "id": "bottle_capacity",
+      "value": 12,
+      "unit": "ounces",
+      "source": "a bottle contains 12 ounces"
+    },
+    {
+      "id": "bottle_cost",
+      "value": 3.5,
+      "unit": "dollars",
+      "source": "costs $3.5"
+    },
+    {
+      "id": "total_hours",
+      "value": 16,
+      "unit": "hours",
+      "source": "there for 16 hours"
+    },
+    {
+      "id": "reapply_interval",
+      "value": 2,
+      "unit": "hours",
+      "source": "needs to re-apply sunscreen after 2 hours"
+    }
+  ],
+  "steps": [
+    {
+      "id": "applications_needed",
+      "op": "divide",
+      "args": [
+        "total_hours",
+        "reapply_interval"
+      ],
+      "unit": "applications",
+      "description": "calculate the number of applications needed"
+    },
+    {
+      "id": "total_sunscreen_needed",
+      "op": "multiply",
+      "args": [
+        "applications_needed",
+        "sunscreen_per_application"
+      ],
+      "unit": "ounces",
+      "description": "calculate total sunscreen needed"
+    },
+    {
+      "id": "bottles_needed",
+      "op": "divide",
+      "args": [
+        "total_sunscreen_needed",
+        "bottle_capacity"
+      ],
+      "unit": "bottles",
+      "description": "calculate the number of bottles needed"
+    },
+    {
+      "id": "total_cost",
+      "op": "multiply",
+      "args": [
+        "bottles_needed",
+        "bottle_cost"
+      ],
+      "unit": "dollars",
+      "description": "calculate the total cost of sunscreen"
+    }
+  ],
+  "target": "total_cost",
+  "answer_unit": "dollars"
+}

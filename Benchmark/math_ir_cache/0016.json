@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_mail",
+      "value": 180,
+      "unit": "pieces",
+      "source": "180 pieces of certified mail"
+    },
+    {
+      "id": "friends_mail",
+      "value": 41,
+      "unit": "pieces",
+      "source": "each friend delivers 41 pieces"
+    },
+    {
+      "id": "number_of_friends",
+      "value": 2,
+      "unit": "friends",
+      "source": "two friends"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_friends_mail",
+      "op": "multiply",
+      "args": [
+        "friends_mail",
+        "number_of_friends"
+      ],
+      "unit": "pieces",
+      "description": "total mail delivered by friends"
+    },
+    {
+      "id": "johann_mail",
+      "op": "subtract",
+      "args": [
+        "total_mail",
+        "total_friends_mail"
+      ],
+      "unit": "pieces",
+      "description": "mail Johann needs to deliver"
+    }
+  ],
+  "target": "johann_mail",
+  "answer_unit": "pieces"
+}

@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "fabric_per_pair_ft",
+      "value": 8.5,
+      "unit": "feet",
+      "source": "one pair of pants requires 8.5 feet of fabric"
+    },
+    {
+      "id": "pairs_needed",
+      "value": 7,
+      "unit": "pairs",
+      "source": "needs to make 7 pairs of pants"
+    },
+    {
+      "id": "fabric_available_yd",
+      "value": 3.5,
+      "unit": "yards",
+      "source": "has 3.5 yards of fabric"
+    },
+    {
+      "id": "yards_to_feet",
+      "value": 3,
+      "unit": "feet_per_yard",
+      "source": "1 yard = 3 feet"
+    }
+  ],
+  "steps": [
+    {
+      "id": "fabric_needed_ft",
+      "op": "multiply",
+      "args": [
+        "fabric_per_pair_ft",
+        "pairs_needed"
+      ],
+      "unit": "feet",
+      "description": "total fabric needed for 7 pairs of pants"
+    },
+    {
+      "id": "fabric_available_ft",
+      "op": "multiply",
+      "args": [
+        "fabric_available_yd",
+        "yards_to_feet"
+      ],
+      "unit": "feet",
+      "description": "convert available fabric from yards to feet"
+    },
+    {
+      "id": "fabric_still_needed",
+      "op": "subtract",
+      "args": [
+        "fabric_needed_ft",
+        "fabric_available_ft"
+      ],
+      "unit": "feet",
+      "description": "calculate how much more fabric is needed"
+    }
+  ],
+  "target": "fabric_still_needed",
+  "answer_unit": "feet"
+}

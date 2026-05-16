@@ -1,0 +1,35 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "binkie_score",
+      "value": 90,
+      "unit": "points",
+      "source": "Binkie bowled a score of 90"
+    }
+  ],
+  "steps": [
+    {
+      "id": "twice_binkie_score",
+      "op": "multiply",
+      "args": [
+        "binkie_score",
+        2
+      ],
+      "unit": "points",
+      "description": "twice Binkie's score"
+    },
+    {
+      "id": "frankie_score",
+      "op": "add",
+      "args": [
+        "twice_binkie_score",
+        15
+      ],
+      "unit": "points",
+      "description": "Frankie's score is 15 more than twice Binkie's score"
+    }
+  ],
+  "target": "frankie_score",
+  "answer_unit": "points"
+}

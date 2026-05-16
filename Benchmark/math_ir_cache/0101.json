@@ -1,0 +1,53 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_necklaces",
+      "value": 50,
+      "unit": "necklaces",
+      "source": "50 necklaces in her jewelry collection"
+    },
+    {
+      "id": "broken_necklaces",
+      "value": 3,
+      "unit": "necklaces",
+      "source": "3 of the necklaces have broken beads"
+    },
+    {
+      "id": "new_necklaces",
+      "value": 5,
+      "unit": "necklaces",
+      "source": "buys 5 new necklaces"
+    },
+    {
+      "id": "gifted_necklaces",
+      "value": 15,
+      "unit": "necklaces",
+      "source": "gives 15 of her old necklaces to friends"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_necklaces_after_gifting",
+      "op": "subtract",
+      "args": [
+        "initial_necklaces",
+        "gifted_necklaces"
+      ],
+      "unit": "necklaces",
+      "description": "necklaces after giving some to friends"
+    },
+    {
+      "id": "total_necklaces_now",
+      "op": "add",
+      "args": [
+        "remaining_necklaces_after_gifting",
+        "new_necklaces"
+      ],
+      "unit": "necklaces",
+      "description": "total necklaces after buying new ones"
+    }
+  ],
+  "target": "total_necklaces_now",
+  "answer_unit": "necklaces"
+}

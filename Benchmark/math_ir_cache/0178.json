@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "inheritance",
+      "value": 20000,
+      "unit": "euros",
+      "source": "inherited 20,000 euros"
+    },
+    {
+      "id": "car_cost",
+      "value": 18000,
+      "unit": "euros",
+      "source": "car worth 18,000 euros"
+    },
+    {
+      "id": "initial_payment",
+      "value": 3000,
+      "unit": "euros",
+      "source": "pays 3,000 euros"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_balance",
+      "op": "subtract",
+      "args": [
+        "car_cost",
+        "initial_payment"
+      ],
+      "unit": "euros",
+      "description": "remaining balance after initial payment"
+    },
+    {
+      "id": "monthly_installments",
+      "op": "divide",
+      "args": [
+        "remaining_balance",
+        6
+      ],
+      "unit": "euros",
+      "description": "monthly payment over 6 installments"
+    }
+  ],
+  "target": "monthly_installments",
+  "answer_unit": "euros"
+}

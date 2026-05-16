@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "beats_per_minute",
+      "value": 200,
+      "unit": "beats_per_minute",
+      "source": "200 beats per minute"
+    },
+    {
+      "id": "hours_per_day",
+      "value": 2,
+      "unit": "hours",
+      "source": "2 hours a day"
+    },
+    {
+      "id": "days",
+      "value": 3,
+      "unit": "days",
+      "source": "3 days"
+    },
+    {
+      "id": "minutes_per_hour",
+      "value": 60,
+      "unit": "minutes_per_hour",
+      "source": "60 minutes in an hour"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_minutes",
+      "op": "multiply",
+      "args": [
+        "hours_per_day",
+        "minutes_per_hour"
+      ],
+      "unit": "minutes",
+      "description": "convert hours to minutes"
+    },
+    {
+      "id": "total_play_minutes",
+      "op": "multiply",
+      "args": [
+        "total_minutes",
+        "days"
+      ],
+      "unit": "minutes",
+      "description": "total minutes played over 3 days"
+    },
+    {
+      "id": "total_beats",
+      "op": "multiply",
+      "args": [
+        "beats_per_minute",
+        "total_play_minutes"
+      ],
+      "unit": "beats",
+      "description": "total beats played"
+    }
+  ],
+  "target": "total_beats",
+  "answer_unit": "beats"
+}

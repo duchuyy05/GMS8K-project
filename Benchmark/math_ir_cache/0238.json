@@ -1,0 +1,31 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "electric_wires",
+      "value": 45,
+      "unit": "wires",
+      "source": "total number of electric wires needed is 45"
+    },
+    {
+      "id": "poles_to_wires_ratio",
+      "value": 0.3333333333,
+      "unit": "ratio",
+      "source": "ratio of poles to wires is 1:3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "electric_poles",
+      "op": "multiply",
+      "args": [
+        "electric_wires",
+        "poles_to_wires_ratio"
+      ],
+      "unit": "poles",
+      "description": "calculate the number of electric poles based on the ratio"
+    }
+  ],
+  "target": "electric_poles",
+  "answer_unit": "poles"
+}

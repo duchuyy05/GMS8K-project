@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "practice_time_hours",
+      "value": 2,
+      "unit": "hours",
+      "source": "2 hours"
+    },
+    {
+      "id": "practice_time_minutes",
+      "value": 120,
+      "unit": "minutes",
+      "source": "2 hours in minutes"
+    },
+    {
+      "id": "shooting_time",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "half of the time shooting"
+    },
+    {
+      "id": "running_weightlifting_ratio",
+      "value": 2,
+      "unit": "ratio",
+      "source": "runs for twice the time weightlifting"
+    }
+  ],
+  "steps": [
+    {
+      "id": "shooting_time_minutes",
+      "op": "multiply",
+      "args": [
+        "practice_time_minutes",
+        "shooting_time"
+      ],
+      "unit": "minutes",
+      "description": "time spent shooting"
+    },
+    {
+      "id": "remaining_time",
+      "op": "subtract",
+      "args": [
+        "practice_time_minutes",
+        "shooting_time_minutes"
+      ],
+      "unit": "minutes",
+      "description": "remaining time after shooting"
+    },
+    {
+      "id": "weightlifting_time",
+      "op": "divide",
+      "args": [
+        "remaining_time",
+        "running_weightlifting_ratio"
+      ],
+      "unit": "minutes",
+      "description": "time spent weightlifting"
+    },
+    {
+      "id": "running_time",
+      "op": "multiply",
+      "args": [
+        "weightlifting_time",
+        "running_weightlifting_ratio"
+      ],
+      "unit": "minutes",
+      "description": "time spent running"
+    }
+  ],
+  "target": "weightlifting_time",
+  "answer_unit": "minutes"
+}

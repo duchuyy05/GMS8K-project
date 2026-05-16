@@ -1,0 +1,95 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "first_segment_distance",
+      "value": 3,
+      "unit": "miles",
+      "source": "first three miles"
+    },
+    {
+      "id": "second_segment_distance",
+      "value": 3,
+      "unit": "miles",
+      "source": "next 3 miles"
+    },
+    {
+      "id": "third_segment_distance",
+      "value": 4,
+      "unit": "miles",
+      "source": "last four miles"
+    },
+    {
+      "id": "first_segment_speed",
+      "value": 6,
+      "unit": "miles_per_hour",
+      "source": "speed of 6 miles per hour"
+    },
+    {
+      "id": "second_segment_speed",
+      "value": 3,
+      "unit": "miles_per_hour",
+      "source": "speed of 3 miles per hour"
+    },
+    {
+      "id": "third_segment_speed",
+      "value": 8,
+      "unit": "miles_per_hour",
+      "source": "speed of 8 miles per hour"
+    }
+  ],
+  "steps": [
+    {
+      "id": "first_segment_time",
+      "op": "divide",
+      "args": [
+        "first_segment_distance",
+        "first_segment_speed"
+      ],
+      "unit": "hours",
+      "description": "time taken for the first segment"
+    },
+    {
+      "id": "second_segment_time",
+      "op": "divide",
+      "args": [
+        "second_segment_distance",
+        "second_segment_speed"
+      ],
+      "unit": "hours",
+      "description": "time taken for the second segment"
+    },
+    {
+      "id": "third_segment_time",
+      "op": "divide",
+      "args": [
+        "third_segment_distance",
+        "third_segment_speed"
+      ],
+      "unit": "hours",
+      "description": "time taken for the third segment"
+    },
+    {
+      "id": "total_time",
+      "op": "add",
+      "args": [
+        "first_segment_time",
+        "second_segment_time"
+      ],
+      "unit": "hours",
+      "description": "total time for first and second segments"
+    },
+    {
+      "id": "total_time",
+      "op": "add",
+      "args": [
+        "total_time",
+        "third_segment_time"
+      ],
+      "unit": "hours",
+      "description": "total time for all segments"
+    }
+  ],
+  "target": "total_time",
+  "answer_unit": "hours"
+}

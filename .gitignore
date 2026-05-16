@@ -16,3 +16,7 @@ Formalizer/constructed_summary.txt
 Formalizer/oop_model.json
 Formalizer/graph_debug.json
 Formalizer/compact_model.txt
+Formalizer/problem_spec.json
+Formalizer/problem_spec.yaml
+ReferenceSolver/reference_steps.json
+ReferenceSolver/reference_steps.yaml

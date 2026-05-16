@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cards_given_per_student",
+      "value": 23,
+      "unit": "cards",
+      "source": "23 cards to each of his 15 students"
+    },
+    {
+      "id": "number_of_students",
+      "value": 15,
+      "unit": "students",
+      "source": "15 students"
+    },
+    {
+      "id": "cards_left",
+      "value": 12,
+      "unit": "cards",
+      "source": "12 cards left"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cards_given",
+      "op": "multiply",
+      "args": [
+        "cards_given_per_student",
+        "number_of_students"
+      ],
+      "unit": "cards",
+      "description": "total cards given to students"
+    },
+    {
+      "id": "initial_cards",
+      "op": "add",
+      "args": [
+        "total_cards_given",
+        "cards_left"
+      ],
+      "unit": "cards",
+      "description": "initial cards is total given plus cards left"
+    }
+  ],
+  "target": "initial_cards",
+  "answer_unit": "cards"
+}

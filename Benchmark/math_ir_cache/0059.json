@@ -1,0 +1,79 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_students",
+      "value": 200,
+      "unit": "students",
+      "source": "200 Grade 5 students"
+    },
+    {
+      "id": "boys_fraction",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "2/5 are boys"
+    },
+    {
+      "id": "girls_fraction",
+      "value": 0.6,
+      "unit": "ratio",
+      "source": "remaining are girls"
+    },
+    {
+      "id": "girls_in_scout_fraction",
+      "value": 0.6667,
+      "unit": "ratio",
+      "source": "2/3 of the girls are in the girl scout"
+    },
+    {
+      "id": "girls_not_in_scout_fraction",
+      "value": 0.3333,
+      "unit": "ratio",
+      "source": "1 - 2/3 of the girls"
+    }
+  ],
+  "steps": [
+    {
+      "id": "boys_count",
+      "op": "multiply",
+      "args": [
+        "total_students",
+        "boys_fraction"
+      ],
+      "unit": "students",
+      "description": "number of boys"
+    },
+    {
+      "id": "girls_count",
+      "op": "subtract",
+      "args": [
+        "total_students",
+        "boys_count"
+      ],
+      "unit": "students",
+      "description": "number of girls"
+    },
+    {
+      "id": "girls_in_scout_count",
+      "op": "multiply",
+      "args": [
+        "girls_count",
+        "girls_in_scout_fraction"
+      ],
+      "unit": "students",
+      "description": "number of girls in girl scout"
+    },
+    {
+      "id": "girls_not_in_scout_count",
+      "op": "multiply",
+      "args": [
+        "girls_count",
+        "girls_not_in_scout_fraction"
+      ],
+      "unit": "students",
+      "description": "number of girls not in girl scout"
+    }
+  ],
+  "target": "girls_not_in_scout_count",
+  "answer_unit": "students"
+}

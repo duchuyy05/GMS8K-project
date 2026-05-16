@@ -1,0 +1,83 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cherry_price",
+      "value": 5,
+      "unit": "dollars",
+      "source": "price of a bag of cherries is $5"
+    },
+    {
+      "id": "olive_price",
+      "value": 7,
+      "unit": "dollars",
+      "source": "price of a bag of olives is $7"
+    },
+    {
+      "id": "bags",
+      "value": 50,
+      "unit": "bags",
+      "source": "buying 50 bags of each fruit"
+    },
+    {
+      "id": "discount_rate",
+      "value": 0.1,
+      "unit": "ratio",
+      "source": "10% discount"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cherry_cost",
+      "op": "multiply",
+      "args": [
+        "cherry_price",
+        "bags"
+      ],
+      "unit": "dollars",
+      "description": "total cost for cherries"
+    },
+    {
+      "id": "total_olive_cost",
+      "op": "multiply",
+      "args": [
+        "olive_price",
+        "bags"
+      ],
+      "unit": "dollars",
+      "description": "total cost for olives"
+    },
+    {
+      "id": "total_cost_before_discount",
+      "op": "add",
+      "args": [
+        "total_cherry_cost",
+        "total_olive_cost"
+      ],
+      "unit": "dollars",
+      "description": "total cost before discount"
+    },
+    {
+      "id": "discount_amount",
+      "op": "multiply",
+      "args": [
+        "total_cost_before_discount",
+        "discount_rate"
+      ],
+      "unit": "dollars",
+      "description": "amount of discount"
+    },
+    {
+      "id": "total_cost_after_discount",
+      "op": "subtract",
+      "args": [
+        "total_cost_before_discount",
+        "discount_amount"
+      ],
+      "unit": "dollars",
+      "description": "total cost after applying discount"
+    }
+  ],
+  "target": "total_cost_after_discount",
+  "answer_unit": "dollars"
+}

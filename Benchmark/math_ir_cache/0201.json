@@ -1,0 +1,53 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "pages_read",
+      "value": 200,
+      "unit": "pages",
+      "source": "200-page book"
+    },
+    {
+      "id": "time_taken_hours",
+      "value": 20,
+      "unit": "hours",
+      "source": "20 hours to read 200 pages"
+    },
+    {
+      "id": "pages_to_read",
+      "value": 250,
+      "unit": "pages",
+      "source": "250-page book"
+    },
+    {
+      "id": "reading_rate",
+      "value": 10,
+      "unit": "pages_per_hour",
+      "source": "200 pages in 20 hours"
+    }
+  ],
+  "steps": [
+    {
+      "id": "reading_rate",
+      "op": "divide",
+      "args": [
+        "pages_read",
+        "time_taken_hours"
+      ],
+      "unit": "pages_per_hour",
+      "description": "calculate reading rate"
+    },
+    {
+      "id": "time_to_finish",
+      "op": "divide",
+      "args": [
+        "pages_to_read",
+        "reading_rate"
+      ],
+      "unit": "hours",
+      "description": "calculate time to finish 250 pages"
+    }
+  ],
+  "target": "time_to_finish",
+  "answer_unit": "hours"
+}

@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "sue_buttons",
+      "value": 6,
+      "unit": "buttons",
+      "source": "Sue made 6 buttons"
+    },
+    {
+      "id": "half_as_many_ratio",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "Sue made half as many as Kendra"
+    },
+    {
+      "id": "more_than_five_times",
+      "value": 5,
+      "unit": "ratio",
+      "source": "4 more than five times as many as Kendra"
+    }
+  ],
+  "steps": [
+    {
+      "id": "kendra_buttons",
+      "op": "divide",
+      "args": [
+        "sue_buttons",
+        "half_as_many_ratio"
+      ],
+      "unit": "buttons",
+      "description": "Kendra made twice as many as Sue"
+    },
+    {
+      "id": "mari_buttons",
+      "op": "add",
+      "args": [
+        "kendra_buttons",
+        "more_than_five_times"
+      ],
+      "unit": "buttons",
+      "description": "Mari made 4 more than five times as many as Kendra"
+    }
+  ],
+  "target": "mari_buttons",
+  "answer_unit": "buttons"
+}

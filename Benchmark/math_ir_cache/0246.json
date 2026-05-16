@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_watermelons",
+      "value": 46,
+      "unit": "watermelons",
+      "source": "sold 46 watermelons"
+    },
+    {
+      "id": "one_melon_customers",
+      "value": 17,
+      "unit": "customers",
+      "source": "seventeen customers bought one melon"
+    },
+    {
+      "id": "three_melon_customers",
+      "value": 3,
+      "unit": "customers",
+      "source": "three customers bought three melons"
+    },
+    {
+      "id": "three_melons_total",
+      "value": 9,
+      "unit": "watermelons",
+      "source": "3 customers bought 3 melons each"
+    }
+  ],
+  "steps": [
+    {
+      "id": "one_melons_total",
+      "op": "add",
+      "args": [
+        "one_melon_customers",
+        "one_melon_customers"
+      ],
+      "unit": "watermelons",
+      "description": "total watermelons from customers buying one each"
+    },
+    {
+      "id": "total_melons_sold_by_customers",
+      "op": "add",
+      "args": [
+        "one_melons_total",
+        "three_melons_total"
+      ],
+      "unit": "watermelons",
+      "description": "total watermelons sold by customers buying one or three"
+    },
+    {
+      "id": "remaining_watermelons",
+      "op": "subtract",
+      "args": [
+        "total_watermelons",
+        "total_melons_sold_by_customers"
+      ],
+      "unit": "watermelons",
+      "description": "remaining watermelons sold to customers buying two"
+    },
+    {
+      "id": "two_melon_customers",
+      "op": "divide",
+      "args": [
+        "remaining_watermelons",
+        2
+      ],
+      "unit": "customers",
+      "description": "number of customers who bought two watermelons"
+    }
+  ],
+  "target": "two_melon_customers",
+  "answer_unit": "customers"
+}

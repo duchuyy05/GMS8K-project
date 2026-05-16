@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "louie_last_match_goals",
+      "value": 4,
+      "unit": "goals",
+      "source": "scored four goals in the last hockey match"
+    },
+    {
+      "id": "louie_previous_goals",
+      "value": 40,
+      "unit": "goals",
+      "source": "scored 40 goals in previous matches"
+    },
+    {
+      "id": "brother_goals_per_game",
+      "value": 8,
+      "unit": "goals",
+      "source": "twice as many goals as Louie scored in the last match"
+    },
+    {
+      "id": "brother_total_games",
+      "value": 150,
+      "unit": "games",
+      "source": "three seasons with 50 games each"
+    }
+  ],
+  "steps": [
+    {
+      "id": "brother_total_goals",
+      "op": "multiply",
+      "args": [
+        "brother_goals_per_game",
+        "brother_total_games"
+      ],
+      "unit": "goals",
+      "description": "total goals scored by brother over three seasons"
+    },
+    {
+      "id": "total_goals",
+      "op": "add",
+      "args": [
+        "louie_previous_goals",
+        "louie_last_match_goals"
+      ],
+      "unit": "goals",
+      "description": "total goals scored by Louie"
+    },
+    {
+      "id": "brothers_total_goals",
+      "op": "add",
+      "args": [
+        "total_goals",
+        "brother_total_goals"
+      ],
+      "unit": "goals",
+      "description": "total goals scored by both brothers"
+    }
+  ],
+  "target": "brothers_total_goals",
+  "answer_unit": "goals"
+}

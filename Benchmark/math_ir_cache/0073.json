@@ -1,0 +1,31 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "sale_price",
+      "value": 6,
+      "unit": "dollars",
+      "source": "selling shirts that have been reduced to $6"
+    },
+    {
+      "id": "discount_percentage",
+      "value": 0.25,
+      "unit": "ratio",
+      "source": "25% of the original price"
+    }
+  ],
+  "steps": [
+    {
+      "id": "original_price",
+      "op": "divide",
+      "args": [
+        "sale_price",
+        "discount_percentage"
+      ],
+      "unit": "dollars",
+      "description": "calculate original price from sale price and discount percentage"
+    }
+  ],
+  "target": "original_price",
+  "answer_unit": "dollars"
+}

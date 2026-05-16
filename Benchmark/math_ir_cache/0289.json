@@ -1,0 +1,67 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_funds",
+      "value": 10000,
+      "unit": "dollars",
+      "source": "raised $10,000 in campaign funds"
+    },
+    {
+      "id": "friends_fund_percentage",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "friends raised 40%"
+    },
+    {
+      "id": "family_fund_percentage",
+      "value": 0.3,
+      "unit": "ratio",
+      "source": "family raised 30% of the remaining amount"
+    }
+  ],
+  "steps": [
+    {
+      "id": "friends_fund",
+      "op": "multiply",
+      "args": [
+        "total_funds",
+        "friends_fund_percentage"
+      ],
+      "unit": "dollars",
+      "description": "amount raised by friends"
+    },
+    {
+      "id": "remaining_after_friends",
+      "op": "subtract",
+      "args": [
+        "total_funds",
+        "friends_fund"
+      ],
+      "unit": "dollars",
+      "description": "remaining funds after friends' contribution"
+    },
+    {
+      "id": "family_fund",
+      "op": "multiply",
+      "args": [
+        "remaining_after_friends",
+        "family_fund_percentage"
+      ],
+      "unit": "dollars",
+      "description": "amount raised by family"
+    },
+    {
+      "id": "remaining_after_family",
+      "op": "subtract",
+      "args": [
+        "remaining_after_friends",
+        "family_fund"
+      ],
+      "unit": "dollars",
+      "description": "remaining funds after family's contribution"
+    }
+  ],
+  "target": "remaining_after_family",
+  "answer_unit": "dollars"
+}

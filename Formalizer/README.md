@@ -1,7 +1,7 @@
 # Formalizer - OOP Problem Graph to Neo4j
 
-Script `build_problem_graph.py` reads text from `Input/problem.txt`, encodes the problem as OOP-style classes/objects/relationships, and optionally writes the graph into Neo4j.
-The recommended flow is: `raw problem -> compact expression + OOP JSON -> debug JSON -> Neo4j graph`.
+Script `build_problem_graph.py` reads text from `Input/problem.txt`, encodes the problem as OOP-style classes/objects/relationships, converts that into cleaner display/reasoning graphs, and optionally writes the graph into Neo4j.
+The recommended flow is: `raw problem -> compact expression + OOP JSON -> display/reasoning graph -> debug JSON -> Neo4j graph`.
 
 ## 1) Install dependencies
 
@@ -22,6 +22,7 @@ Default values are set for Neo4j Desktop local instance:
 - `database`: `formalizer` or your Neo4j database name
 - `clear`: `true` (rebuild graph each run)
 - `parser`: `hybrid_oop` (try OpenRouter OOP JSON first, fallback to semantic rules)
+- `graph_view`: `display` (cleanest Neo4j visualization), `reasoning` (verifier facts), or `full` (raw OOP graph)
 
 If `password` is left empty, script will prompt password at runtime.
 
@@ -34,6 +35,8 @@ In `local_config.json`:
 - `oop_out`: where raw OOP classes/objects JSON is saved
 - `compact_out`: where the short human-readable expression is saved
 - `debug_out`: where parsed graph debug JSON is saved after every run
+- `problem_spec_out`: where the verifier-facing problem variables are saved
+- `problem_spec_yaml_out`: same problem spec in a YAML-like readable form
 
 Or set env var:
 
@@ -72,6 +75,24 @@ Hybrid OOP mode (recommended):
 python3 Formalizer/build_problem_graph.py --parser hybrid_oop
 ```
 
+Clean display graph for Neo4j visualization:
+
+```bash
+python3 Formalizer/build_problem_graph.py --parser hybrid_oop --graph-view display
+```
+
+Reasoning graph for future answer checking:
+
+```bash
+python3 Formalizer/build_problem_graph.py --parser hybrid_oop --graph-view reasoning
+```
+
+Raw full OOP graph, including `Class`, `INSTANCE_OF`, and `CONTAINS_OBJECT` edges:
+
+```bash
+python3 Formalizer/build_problem_graph.py --parser hybrid_oop --graph-view full
+```
+
 Legacy relation JSON mode, kept only for comparison:
 
 ```bash
@@ -90,9 +111,12 @@ After each run, open:
 
 ```text
 Formalizer/graph_debug.json
+Formalizer/problem_spec.json
+Formalizer/problem_spec.yaml
 ```
 
 This file shows the parsed `classes`, `objects`, `relationships`, backend used, and any LLM fallback error.
+`problem_spec.json` / `problem_spec.yaml` is the compact input to the reference solver. For the coffee example it contains variables such as `morning_coffee_price`, `afternoon_coffee_price`, `days`, and `target`.
 
 When the LLM OOP parser succeeds, open:
 
@@ -117,13 +141,35 @@ The file layout is intentionally split by responsibility:
 Formalizer/
   build_problem_graph.py      # main runner/orchestrator
   graph_model.py              # Node, Edge, Neo4j write, debug JSON
+  problem_spec.py             # graph facts -> canonical verifier spec
   llm_openrouter.py           # OpenRouter calls and prompts
   parsers/
     oop_parser.py             # main parser: OOP JSON -> graph
+    reasoning_graph.py        # clean math-fact graph for visualization/verifying
     semantic_parser.py        # rule-based fallback
     legacy_json_parser.py     # old JSON parser for comparison
     legacy_text_parser.py     # old DSL parser for comparison
 ```
+
+## Reference solver
+
+The runtime verifier should require only the problem and the student answer. A benchmark can still keep an official answer/official response for evaluation.
+
+For the current coffee example:
+
+```bash
+python3 Formalizer/build_problem_graph.py --parser semantic --dry-run --graph-view display
+python3 ReferenceSolver/reference_solver.py
+```
+
+This produces:
+
+```text
+ReferenceSolver/reference_steps.json
+ReferenceSolver/reference_steps.yaml
+```
+
+The reference solver reads `Formalizer/problem_spec.json` and computes the reference steps deterministically. Do not use the official benchmark response as the main source of truth in the verifier pipeline; use it to evaluate whether the generated reference agrees with the dataset.
 
 ### Legacy constructed text DSL
 
@@ -169,11 +215,17 @@ MATCH (n)-[r]->(m) RETURN n, r, m
 
 ## Graph model
 
-OOP mode creates:
+Full OOP mode creates:
 - `(:Class)` nodes for class definitions
 - one node per problem object, labeled by its class name, e.g. `(:Person)`, `(:Item)`, `(:Quantity)`
 - `(:Problem)-[:CONTAINS_OBJECT]->(:Object)`
 - `(:Object)-[:INSTANCE_OF]->(:Class)`
 - relationships returned by the LLM, e.g. `HAS_QUANTITY`, `HAS_PRICE`, `OCCURS_EVERY`, `ASKS_FOR`
 
-The OOP prompt is intentionally a formalizer only. It asks the LLM not to create solution steps, formulas, final answers, or computation plans.
+Display view removes technical class/object edges, formula fan-out edges, activity helper nodes, and auto-expanded quantity helper nodes.
+It is intended for the clearest Neo4j visualization.
+
+Reasoning view removes technical class/object edges and keeps math facts such as `STARTS_WITH`, `SPENDS`, `FRACTION_OF`, `MULTIPLE_OF`, `HAS_RATE`, `HAS_TARGET_PERIOD`, and `ASKS_FOR`.
+This view is intended for the later student-solution verifier.
+
+The OOP prompt is intentionally a formalizer only. It asks the LLM not to compute final answers. It may encode stated dependencies such as fractions and multiplicative references because those are facts needed for verification.

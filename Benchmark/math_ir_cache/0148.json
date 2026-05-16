@@ -1,0 +1,65 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "home_team_wins",
+      "value": 3,
+      "unit": "matches",
+      "source": "home team has won three matches"
+    },
+    {
+      "id": "rival_team_wins",
+      "value": 6,
+      "unit": "matches",
+      "source": "rival team has won twice as many matches as home team"
+    },
+    {
+      "id": "draws",
+      "value": 4,
+      "unit": "matches",
+      "source": "each team drew four matches"
+    },
+    {
+      "id": "losses",
+      "value": 0,
+      "unit": "matches",
+      "source": "lost none"
+    }
+  ],
+  "steps": [
+    {
+      "id": "home_team_total",
+      "op": "add",
+      "args": [
+        "home_team_wins",
+        "draws",
+        "losses"
+      ],
+      "unit": "matches",
+      "description": "total matches played by home team"
+    },
+    {
+      "id": "rival_team_total",
+      "op": "add",
+      "args": [
+        "rival_team_wins",
+        "draws",
+        "losses"
+      ],
+      "unit": "matches",
+      "description": "total matches played by rival team"
+    },
+    {
+      "id": "total_matches",
+      "op": "add",
+      "args": [
+        "home_team_total",
+        "rival_team_total"
+      ],
+      "unit": "matches",
+      "description": "total matches played by both teams"
+    }
+  ],
+  "target": "total_matches",
+  "answer_unit": "matches"
+}

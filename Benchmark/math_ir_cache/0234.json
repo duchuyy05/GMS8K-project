@@ -1,0 +1,95 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "first_bag_brown",
+      "value": 9,
+      "unit": "m&ms",
+      "source": "9 brown M&M's in the first bag"
+    },
+    {
+      "id": "second_bag_brown",
+      "value": 12,
+      "unit": "m&ms",
+      "source": "12 brown M&M's in the second bag"
+    },
+    {
+      "id": "third_bag_brown",
+      "value": 8,
+      "unit": "m&ms",
+      "source": "8 brown M&M's in the third bag"
+    },
+    {
+      "id": "fourth_bag_brown",
+      "value": 8,
+      "unit": "m&ms",
+      "source": "8 brown M&M's in the fourth bag"
+    },
+    {
+      "id": "fifth_bag_brown",
+      "value": 3,
+      "unit": "m&ms",
+      "source": "3 brown M&M's in the fifth bag"
+    },
+    {
+      "id": "total_bags",
+      "value": 5,
+      "unit": "bags",
+      "source": "5 bags"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_brown_m&ms",
+      "op": "add",
+      "args": [
+        "first_bag_brown",
+        "second_bag_brown"
+      ],
+      "unit": "m&ms",
+      "description": "total brown M&M's from first and second bags"
+    },
+    {
+      "id": "total_brown_m&ms_2",
+      "op": "add",
+      "args": [
+        "total_brown_m&ms",
+        "third_bag_brown"
+      ],
+      "unit": "m&ms",
+      "description": "add brown M&M's from third bag"
+    },
+    {
+      "id": "total_brown_m&ms_3",
+      "op": "add",
+      "args": [
+        "total_brown_m&ms_2",
+        "fourth_bag_brown"
+      ],
+      "unit": "m&ms",
+      "description": "add brown M&M's from fourth bag"
+    },
+    {
+      "id": "total_brown_m&ms_4",
+      "op": "add",
+      "args": [
+        "total_brown_m&ms_3",
+        "fifth_bag_brown"
+      ],
+      "unit": "m&ms",
+      "description": "add brown M&M's from fifth bag"
+    },
+    {
+      "id": "average_brown_m&ms",
+      "op": "divide",
+      "args": [
+        "total_brown_m&ms_4",
+        "total_bags"
+      ],
+      "unit": "m&ms",
+      "description": "calculate average number of brown M&M's per bag"
+    }
+  ],
+  "target": "average_brown_m&ms",
+  "answer_unit": "m&ms"
+}

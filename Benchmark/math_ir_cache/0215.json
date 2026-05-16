@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "mark_candies",
+      "value": 30,
+      "unit": "candies",
+      "source": "Mark has 30 candies"
+    },
+    {
+      "id": "peter_candies",
+      "value": 25,
+      "unit": "candies",
+      "source": "Peter has 25 candies"
+    },
+    {
+      "id": "john_candies",
+      "value": 35,
+      "unit": "candies",
+      "source": "John has 35 candies"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_candies",
+      "op": "add",
+      "args": [
+        "mark_candies",
+        "peter_candies"
+      ],
+      "unit": "candies",
+      "description": "total candies from Mark and Peter"
+    },
+    {
+      "id": "combined_candies",
+      "op": "add",
+      "args": [
+        "total_candies",
+        "john_candies"
+      ],
+      "unit": "candies",
+      "description": "total candies combined from all three"
+    },
+    {
+      "id": "equal_share",
+      "op": "divide",
+      "args": [
+        "combined_candies",
+        3
+      ],
+      "unit": "candies",
+      "description": "each person gets an equal share of the combined candies"
+    }
+  ],
+  "target": "equal_share",
+  "answer_unit": "candies"
+}

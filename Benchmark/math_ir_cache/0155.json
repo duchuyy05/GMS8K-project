@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "apples_sold",
+      "value": 2000,
+      "unit": "apples",
+      "source": "sold a total of 2000 apples"
+    },
+    {
+      "id": "apples_per_bag",
+      "value": 10,
+      "unit": "apples",
+      "source": "in bags of 10"
+    },
+    {
+      "id": "price_per_bag",
+      "value": 5,
+      "unit": "dollars",
+      "source": "$5 per bag"
+    }
+  ],
+  "steps": [
+    {
+      "id": "bags_sold",
+      "op": "divide",
+      "args": [
+        "apples_sold",
+        "apples_per_bag"
+      ],
+      "unit": "bags",
+      "description": "calculate the number of bags sold"
+    },
+    {
+      "id": "total_earnings",
+      "op": "multiply",
+      "args": [
+        "bags_sold",
+        "price_per_bag"
+      ],
+      "unit": "dollars",
+      "description": "calculate total earnings from selling bags"
+    }
+  ],
+  "target": "total_earnings",
+  "answer_unit": "dollars"
+}

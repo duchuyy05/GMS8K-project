@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "frames_cost",
+      "value": 200,
+      "unit": "dollars",
+      "source": "frames cost $200"
+    },
+    {
+      "id": "lenses_cost",
+      "value": 500,
+      "unit": "dollars",
+      "source": "lenses cost $500"
+    },
+    {
+      "id": "insurance_coverage_percent",
+      "value": 0.8,
+      "unit": "ratio",
+      "source": "insurance will cover 80% of the cost of lenses"
+    },
+    {
+      "id": "coupon_discount",
+      "value": 50,
+      "unit": "dollars",
+      "source": "$50 off coupon for frames"
+    }
+  ],
+  "steps": [
+    {
+      "id": "insurance_coverage",
+      "op": "multiply",
+      "args": [
+        "lenses_cost",
+        "insurance_coverage_percent"
+      ],
+      "unit": "dollars",
+      "description": "insurance covers 80% of lenses cost"
+    },
+    {
+      "id": "out_of_pocket_lenses",
+      "op": "subtract",
+      "args": [
+        "lenses_cost",
+        "insurance_coverage"
+      ],
+      "unit": "dollars",
+      "description": "out of pocket cost for lenses after insurance"
+    },
+    {
+      "id": "discounted_frames_cost",
+      "op": "subtract",
+      "args": [
+        "frames_cost",
+        "coupon_discount"
+      ],
+      "unit": "dollars",
+      "description": "frames cost after applying coupon"
+    },
+    {
+      "id": "total_cost",
+      "op": "add",
+      "args": [
+        "out_of_pocket_lenses",
+        "discounted_frames_cost"
+      ],
+      "unit": "dollars",
+      "description": "total cost of glasses including frames and lenses"
+    }
+  ],
+  "target": "total_cost",
+  "answer_unit": "dollars"
+}

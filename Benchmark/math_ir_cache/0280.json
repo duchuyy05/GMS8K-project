@@ -1,0 +1,53 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_spent",
+      "value": 26,
+      "unit": "dollars",
+      "source": "spends a total of $26"
+    },
+    {
+      "id": "drinks_cost_each",
+      "value": 4,
+      "unit": "dollars",
+      "source": "drinks cost $4 each"
+    },
+    {
+      "id": "number_of_drinks",
+      "value": 2,
+      "unit": "drinks",
+      "source": "buys 2 drinks"
+    },
+    {
+      "id": "total_drinks_cost",
+      "value": null,
+      "unit": "dollars",
+      "source": "total cost of drinks"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_drinks_cost",
+      "op": "multiply",
+      "args": [
+        "drinks_cost_each",
+        "number_of_drinks"
+      ],
+      "unit": "dollars",
+      "description": "total cost of drinks"
+    },
+    {
+      "id": "total_sandwiches_cost",
+      "op": "subtract",
+      "args": [
+        "total_spent",
+        "total_drinks_cost"
+      ],
+      "unit": "dollars",
+      "description": "total cost of sandwiches after drinks"
+    }
+  ],
+  "target": "total_sandwiches_cost",
+  "answer_unit": "dollars"
+}

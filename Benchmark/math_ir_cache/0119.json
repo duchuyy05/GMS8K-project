@@ -1,0 +1,59 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "collection_days",
+      "value": 3,
+      "unit": "days",
+      "source": "Tuesdays, Thursdays, and Saturdays"
+    },
+    {
+      "id": "average_garbage_per_collection",
+      "value": 200,
+      "unit": "kg",
+      "source": "average of 200 kg is taken"
+    },
+    {
+      "id": "weeks_without_collection",
+      "value": 2,
+      "unit": "weeks",
+      "source": "stops passing through for two weeks"
+    },
+    {
+      "id": "first_week_garbage",
+      "value": 600,
+      "unit": "kg",
+      "source": "piling extra garbage for one week"
+    },
+    {
+      "id": "second_week_garbage",
+      "value": 300,
+      "unit": "kg",
+      "source": "cutting garbage in half during second week"
+    }
+  ],
+  "steps": [
+    {
+      "id": "garbage_first_week",
+      "op": "multiply",
+      "args": [
+        "collection_days",
+        "average_garbage_per_collection"
+      ],
+      "unit": "kg",
+      "description": "total garbage accumulated in the first week"
+    },
+    {
+      "id": "garbage_second_week",
+      "op": "multiply",
+      "args": [
+        "garbage_first_week",
+        0.5
+      ],
+      "unit": "kg",
+      "description": "total garbage accumulated in the second week, which is half of the first week"
+    }
+  ],
+  "target": "total_garbage_accumulated",
+  "answer_unit": "kg"
+}

@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_steps_back",
+      "value": 5,
+      "unit": "steps",
+      "source": "5 steps back"
+    },
+    {
+      "id": "steps_forward",
+      "value": 10,
+      "unit": "steps",
+      "source": "10 steps forward"
+    },
+    {
+      "id": "additional_steps_back",
+      "value": 2,
+      "unit": "steps",
+      "source": "2 steps back"
+    },
+    {
+      "id": "double_additional_steps_forward",
+      "value": 4,
+      "unit": "steps",
+      "source": "double the additional steps back"
+    }
+  ],
+  "steps": [
+    {
+      "id": "net_steps_back",
+      "op": "add",
+      "args": [
+        "initial_steps_back",
+        "additional_steps_back"
+      ],
+      "unit": "steps",
+      "description": "total steps back"
+    },
+    {
+      "id": "total_steps_forward",
+      "op": "add",
+      "args": [
+        "steps_forward",
+        "double_additional_steps_forward"
+      ],
+      "unit": "steps",
+      "description": "total steps forward"
+    },
+    {
+      "id": "final_position",
+      "op": "subtract",
+      "args": [
+        "total_steps_forward",
+        "net_steps_back"
+      ],
+      "unit": "steps",
+      "description": "final position from starting point"
+    }
+  ],
+  "target": "final_position",
+  "answer_unit": "steps"
+}

@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "roommates",
+      "value": 4,
+      "unit": "roommates",
+      "source": "4 roommates"
+    },
+    {
+      "id": "monthly_bill",
+      "value": 100,
+      "unit": "dollars",
+      "source": "electricity bill is $100"
+    },
+    {
+      "id": "months_per_year",
+      "value": 12,
+      "unit": "months",
+      "source": "1 year = 12 months"
+    }
+  ],
+  "steps": [
+    {
+      "id": "annual_bill",
+      "op": "multiply",
+      "args": [
+        "monthly_bill",
+        "months_per_year"
+      ],
+      "unit": "dollars",
+      "description": "total electricity bill for the year"
+    },
+    {
+      "id": "share_per_roommate",
+      "op": "divide",
+      "args": [
+        "annual_bill",
+        "roommates"
+      ],
+      "unit": "dollars",
+      "description": "each roommate's share of the annual bill"
+    }
+  ],
+  "target": "share_per_roommate",
+  "answer_unit": "dollars"
+}

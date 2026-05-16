@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cakes_per_day",
+      "value": 4,
+      "unit": "cakes",
+      "source": "one less than 5 cakes per day"
+    },
+    {
+      "id": "days",
+      "value": 6,
+      "unit": "days",
+      "source": "for 6 days"
+    },
+    {
+      "id": "cakes_eaten_per_day",
+      "value": 1,
+      "unit": "cakes",
+      "source": "Clifford eats one cake every other day"
+    },
+    {
+      "id": "total_days_clifford_eats",
+      "value": 3,
+      "unit": "days",
+      "source": "every other day for 6 days"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cakes_baked",
+      "op": "multiply",
+      "args": [
+        "cakes_per_day",
+        "days"
+      ],
+      "unit": "cakes",
+      "description": "total cakes baked over 6 days"
+    },
+    {
+      "id": "total_cakes_eaten",
+      "op": "multiply",
+      "args": [
+        "cakes_eaten_per_day",
+        "total_days_clifford_eats"
+      ],
+      "unit": "cakes",
+      "description": "total cakes eaten by Clifford"
+    },
+    {
+      "id": "remaining_cakes",
+      "op": "subtract",
+      "args": [
+        "total_cakes_baked",
+        "total_cakes_eaten"
+      ],
+      "unit": "cakes",
+      "description": "remaining cakes after Clifford eats some"
+    }
+  ],
+  "target": "remaining_cakes",
+  "answer_unit": "cakes"
+}

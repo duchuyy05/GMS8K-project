@@ -1,0 +1,41 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_apples",
+      "value": 6,
+      "unit": "apples",
+      "source": "bought six apples"
+    },
+    {
+      "id": "trees_planted_per_apple",
+      "value": 2,
+      "unit": "trees_per_apple",
+      "source": "planted two trees for each apple eaten"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_apples",
+      "op": "subtract",
+      "args": [
+        "total_apples",
+        "eaten_apples"
+      ],
+      "unit": "apples",
+      "description": "remaining apples after eating some"
+    },
+    {
+      "id": "trees_planted",
+      "op": "multiply",
+      "args": [
+        "eaten_apples",
+        "trees_planted_per_apple"
+      ],
+      "unit": "trees",
+      "description": "total trees planted from eaten apples"
+    }
+  ],
+  "target": "eaten_apples",
+  "answer_unit": "apples"
+}

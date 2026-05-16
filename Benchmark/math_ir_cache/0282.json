@@ -1,0 +1,67 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_marbles",
+      "value": 25,
+      "unit": "marbles",
+      "source": "Baez has 25 marbles"
+    },
+    {
+      "id": "lost_percentage",
+      "value": 0.2,
+      "unit": "ratio",
+      "source": "loses 20% of them"
+    },
+    {
+      "id": "marbles_received",
+      "value": 2,
+      "unit": "ratio",
+      "source": "gives her double the amount"
+    }
+  ],
+  "steps": [
+    {
+      "id": "lost_marbles",
+      "op": "multiply",
+      "args": [
+        "initial_marbles",
+        "lost_percentage"
+      ],
+      "unit": "marbles",
+      "description": "calculate the number of marbles lost"
+    },
+    {
+      "id": "remaining_marbles",
+      "op": "subtract",
+      "args": [
+        "initial_marbles",
+        "lost_marbles"
+      ],
+      "unit": "marbles",
+      "description": "calculate the remaining marbles after loss"
+    },
+    {
+      "id": "marbles_given",
+      "op": "multiply",
+      "args": [
+        "remaining_marbles",
+        "marbles_received"
+      ],
+      "unit": "marbles",
+      "description": "calculate the number of marbles received from friend"
+    },
+    {
+      "id": "final_marbles",
+      "op": "add",
+      "args": [
+        "remaining_marbles",
+        "marbles_given"
+      ],
+      "unit": "marbles",
+      "description": "calculate the final number of marbles"
+    }
+  ],
+  "target": "final_marbles",
+  "answer_unit": "marbles"
+}

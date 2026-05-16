@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_cars",
+      "value": 600,
+      "unit": "cars",
+      "source": "600 cars"
+    },
+    {
+      "id": "hybrid_percentage",
+      "value": 0.6,
+      "unit": "ratio",
+      "source": "60% of the cars are hybrids"
+    },
+    {
+      "id": "one_headlight_percentage",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "40% of the hybrids contain only one headlight"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_hybrids",
+      "op": "multiply",
+      "args": [
+        "total_cars",
+        "hybrid_percentage"
+      ],
+      "unit": "cars",
+      "description": "calculate total hybrids"
+    },
+    {
+      "id": "hybrids_one_headlight",
+      "op": "multiply",
+      "args": [
+        "total_hybrids",
+        "one_headlight_percentage"
+      ],
+      "unit": "cars",
+      "description": "calculate hybrids with one headlight"
+    },
+    {
+      "id": "hybrids_full_headlights",
+      "op": "subtract",
+      "args": [
+        "total_hybrids",
+        "hybrids_one_headlight"
+      ],
+      "unit": "cars",
+      "description": "calculate hybrids with full headlights"
+    }
+  ],
+  "target": "hybrids_full_headlights",
+  "answer_unit": "cars"
+}

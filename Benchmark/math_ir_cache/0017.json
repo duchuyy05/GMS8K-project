@@ -1,0 +1,67 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "iphone_cost",
+      "value": 600,
+      "unit": "dollars",
+      "source": "iPhone X costs $600"
+    },
+    {
+      "id": "discount_percent",
+      "value": 5,
+      "unit": "percent",
+      "source": "5% off for buying at least 2 smartphones"
+    },
+    {
+      "id": "number_of_iphones",
+      "value": 3,
+      "unit": "items",
+      "source": "buying three iPhones"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cost_individual",
+      "op": "multiply",
+      "args": [
+        "iphone_cost",
+        "number_of_iphones"
+      ],
+      "unit": "dollars",
+      "description": "total cost if bought individually"
+    },
+    {
+      "id": "discount_amount",
+      "op": "percent_of",
+      "args": [
+        "total_cost_individual",
+        "discount_percent"
+      ],
+      "unit": "dollars",
+      "description": "amount saved from the discount"
+    },
+    {
+      "id": "total_cost_with_discount",
+      "op": "subtract",
+      "args": [
+        "total_cost_individual",
+        "discount_amount"
+      ],
+      "unit": "dollars",
+      "description": "total cost after applying discount"
+    },
+    {
+      "id": "savings",
+      "op": "subtract",
+      "args": [
+        "total_cost_individual",
+        "total_cost_with_discount"
+      ],
+      "unit": "dollars",
+      "description": "savings by pooling money together"
+    }
+  ],
+  "target": "savings",
+  "answer_unit": "dollars"
+}

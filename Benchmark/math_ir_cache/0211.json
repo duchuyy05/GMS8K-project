@@ -1,0 +1,95 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_puffs",
+      "value": 40,
+      "unit": "puffs",
+      "source": "originally picked 40 dandelion puffs"
+    },
+    {
+      "id": "mom_puffs",
+      "value": 3,
+      "unit": "puffs",
+      "source": "gave 3 to his mom"
+    },
+    {
+      "id": "sister_puffs",
+      "value": 3,
+      "unit": "puffs",
+      "source": "gave another 3 to his sister"
+    },
+    {
+      "id": "grandmother_puffs",
+      "value": 5,
+      "unit": "puffs",
+      "source": "gave 5 to his grandmother"
+    },
+    {
+      "id": "dog_puffs",
+      "value": 2,
+      "unit": "puffs",
+      "source": "gave 2 to his dog"
+    },
+    {
+      "id": "friends_count",
+      "value": 3,
+      "unit": "friends",
+      "source": "divided among his 3 friends"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_given",
+      "op": "add",
+      "args": [
+        "mom_puffs",
+        "sister_puffs"
+      ],
+      "unit": "puffs",
+      "description": "total given to mom and sister"
+    },
+    {
+      "id": "total_given_to_grandmother",
+      "op": "add",
+      "args": [
+        "total_given",
+        "grandmother_puffs"
+      ],
+      "unit": "puffs",
+      "description": "total given to mom, sister, and grandmother"
+    },
+    {
+      "id": "total_given_to_dog",
+      "op": "add",
+      "args": [
+        "total_given_to_grandmother",
+        "dog_puffs"
+      ],
+      "unit": "puffs",
+      "description": "total given to mom, sister, grandmother, and dog"
+    },
+    {
+      "id": "remaining_puffs",
+      "op": "subtract",
+      "args": [
+        "initial_puffs",
+        "total_given_to_dog"
+      ],
+      "unit": "puffs",
+      "description": "remaining dandelion puffs after giving away"
+    },
+    {
+      "id": "puffs_per_friend",
+      "op": "divide",
+      "args": [
+        "remaining_puffs",
+        "friends_count"
+      ],
+      "unit": "puffs",
+      "description": "dandelion puffs received by each friend"
+    }
+  ],
+  "target": "puffs_per_friend",
+  "answer_unit": "puffs"
+}

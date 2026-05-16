@@ -1,0 +1,79 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "goal_amount",
+      "value": 80,
+      "unit": "dollars",
+      "source": "wants to save $80"
+    },
+    {
+      "id": "first_week_savings",
+      "value": 4,
+      "unit": "dollars",
+      "source": "saved $4 in the first week"
+    },
+    {
+      "id": "savings_multiplier",
+      "value": 2,
+      "unit": "ratio",
+      "source": "plans to save twice as much as previous week"
+    }
+  ],
+  "steps": [
+    {
+      "id": "second_week_savings",
+      "op": "multiply",
+      "args": [
+        "first_week_savings",
+        "savings_multiplier"
+      ],
+      "unit": "dollars",
+      "description": "savings for the second week"
+    },
+    {
+      "id": "third_week_savings",
+      "op": "multiply",
+      "args": [
+        "second_week_savings",
+        "savings_multiplier"
+      ],
+      "unit": "dollars",
+      "description": "savings for the third week"
+    },
+    {
+      "id": "fourth_week_savings",
+      "op": "multiply",
+      "args": [
+        "third_week_savings",
+        "savings_multiplier"
+      ],
+      "unit": "dollars",
+      "description": "savings for the fourth week"
+    },
+    {
+      "id": "total_savings_after_four_weeks",
+      "op": "add",
+      "args": [
+        "first_week_savings",
+        "second_week_savings",
+        "third_week_savings",
+        "fourth_week_savings"
+      ],
+      "unit": "dollars",
+      "description": "total savings after four weeks"
+    },
+    {
+      "id": "fifth_week_savings",
+      "op": "subtract",
+      "args": [
+        "goal_amount",
+        "total_savings_after_four_weeks"
+      ],
+      "unit": "dollars",
+      "description": "savings needed in the fifth week to reach the goal"
+    }
+  ],
+  "target": "fifth_week_savings",
+  "answer_unit": "dollars"
+}

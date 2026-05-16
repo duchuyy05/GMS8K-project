@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "islands_count",
+      "value": 4,
+      "unit": "islands",
+      "source": "4 islands"
+    },
+    {
+      "id": "island_1_2_miles_per_day",
+      "value": 20,
+      "unit": "miles_per_day",
+      "source": "two islands require walking 20 miles per day"
+    },
+    {
+      "id": "island_3_4_miles_per_day",
+      "value": 25,
+      "unit": "miles_per_day",
+      "source": "two islands require walking 25 miles per day"
+    },
+    {
+      "id": "days_per_island",
+      "value": 1.5,
+      "unit": "days",
+      "source": "1.5 days to explore each island"
+    }
+  ],
+  "steps": [
+    {
+      "id": "miles_for_islands_1_2",
+      "op": "multiply",
+      "args": [
+        "island_1_2_miles_per_day",
+        "days_per_island"
+      ],
+      "unit": "miles",
+      "description": "miles for the first two islands"
+    },
+    {
+      "id": "miles_for_islands_3_4",
+      "op": "multiply",
+      "args": [
+        "island_3_4_miles_per_day",
+        "days_per_island"
+      ],
+      "unit": "miles",
+      "description": "miles for the last two islands"
+    },
+    {
+      "id": "total_miles",
+      "op": "add",
+      "args": [
+        "miles_for_islands_1_2",
+        "miles_for_islands_3_4"
+      ],
+      "unit": "miles",
+      "description": "total miles for all islands"
+    }
+  ],
+  "target": "total_miles",
+  "answer_unit": "miles"
+}

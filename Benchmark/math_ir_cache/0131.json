@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "lunch_cost",
+      "value": 10,
+      "unit": "dollars",
+      "source": "spent $10 buying his lunch"
+    },
+    {
+      "id": "ice_cream_cost",
+      "value": 5,
+      "unit": "dollars",
+      "source": "ice cream cone cost $5"
+    },
+    {
+      "id": "ice_cream_fraction",
+      "value": 0.25,
+      "unit": "ratio",
+      "source": "spent a quarter of the money he had left"
+    }
+  ],
+  "steps": [
+    {
+      "id": "money_after_lunch",
+      "op": "subtract",
+      "args": [
+        "initial_money",
+        "lunch_cost"
+      ],
+      "unit": "dollars",
+      "description": "money left after buying lunch"
+    },
+    {
+      "id": "money_spent_on_ice_cream",
+      "op": "multiply",
+      "args": [
+        "money_after_lunch",
+        "ice_cream_fraction"
+      ],
+      "unit": "dollars",
+      "description": "money spent on ice cream cone"
+    },
+    {
+      "id": "initial_money",
+      "op": "add",
+      "args": [
+        "money_spent_on_ice_cream",
+        "ice_cream_cost"
+      ],
+      "unit": "dollars",
+      "description": "initial money before spending on ice cream"
+    }
+  ],
+  "target": "initial_money",
+  "answer_unit": "dollars"
+}

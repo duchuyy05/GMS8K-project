@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_tabs",
+      "value": 400,
+      "unit": "tabs",
+      "source": "400 tabs opened"
+    },
+    {
+      "id": "closed_first",
+      "value": 0.25,
+      "unit": "ratio",
+      "source": "closed 1/4 of the tabs"
+    },
+    {
+      "id": "closed_second",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "closed 2/5 of the remaining tabs"
+    },
+    {
+      "id": "closed_third",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "closed half of the remaining tabs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "after_first_closure",
+      "op": "subtract",
+      "args": [
+        "initial_tabs",
+        "multiply:initial_tabs:closed_first"
+      ],
+      "unit": "tabs",
+      "description": "tabs remaining after closing 1/4"
+    },
+    {
+      "id": "after_second_closure",
+      "op": "subtract",
+      "args": [
+        "after_first_closure",
+        "multiply:after_first_closure:closed_second"
+      ],
+      "unit": "tabs",
+      "description": "tabs remaining after closing 2/5 of the remaining"
+    },
+    {
+      "id": "remaining_tabs",
+      "op": "subtract",
+      "args": [
+        "after_second_closure",
+        "multiply:after_second_closure:closed_third"
+      ],
+      "unit": "tabs",
+      "description": "tabs remaining after closing half of the remaining"
+    }
+  ],
+  "target": "remaining_tabs",
+  "answer_unit": "tabs"
+}

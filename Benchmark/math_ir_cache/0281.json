@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "patrick_time",
+      "value": 60,
+      "unit": "seconds",
+      "source": "Patrick finishes the race in 60 seconds"
+    },
+    {
+      "id": "manu_extra_time",
+      "value": 12,
+      "unit": "seconds",
+      "source": "Manu took 12 more seconds"
+    },
+    {
+      "id": "amy_speed_ratio",
+      "value": 2,
+      "unit": "ratio",
+      "source": "Amy is twice as fast as Manu"
+    }
+  ],
+  "steps": [
+    {
+      "id": "manu_time",
+      "op": "add",
+      "args": [
+        "patrick_time",
+        "manu_extra_time"
+      ],
+      "unit": "seconds",
+      "description": "Manu's time is Patrick's time plus extra seconds"
+    },
+    {
+      "id": "amy_time",
+      "op": "divide",
+      "args": [
+        "manu_time",
+        "amy_speed_ratio"
+      ],
+      "unit": "seconds",
+      "description": "Amy's time is Manu's time divided by her speed ratio"
+    }
+  ],
+  "target": "amy_time",
+  "answer_unit": "seconds"
+}

@@ -1,0 +1,83 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_friends",
+      "value": 2,
+      "unit": "friends",
+      "source": "two of his friends"
+    },
+    {
+      "id": "additional_friends",
+      "value": 2,
+      "unit": "friends",
+      "source": "inviting two more friends"
+    },
+    {
+      "id": "donuts_per_friend",
+      "value": 3,
+      "unit": "donuts",
+      "source": "3 donuts for each friend"
+    },
+    {
+      "id": "extra_donuts",
+      "value": 1,
+      "unit": "donuts",
+      "source": "one more donut for each friend"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_friends",
+      "op": "add",
+      "args": [
+        "initial_friends",
+        "additional_friends"
+      ],
+      "unit": "friends",
+      "description": "total number of friends invited"
+    },
+    {
+      "id": "donuts_for_friends",
+      "op": "multiply",
+      "args": [
+        "total_friends",
+        "donuts_per_friend"
+      ],
+      "unit": "donuts",
+      "description": "donuts for all friends"
+    },
+    {
+      "id": "extra_donuts_total",
+      "op": "multiply",
+      "args": [
+        "total_friends",
+        "extra_donuts"
+      ],
+      "unit": "donuts",
+      "description": "extra donuts for each friend"
+    },
+    {
+      "id": "total_donuts_for_friends",
+      "op": "add",
+      "args": [
+        "donuts_for_friends",
+        "extra_donuts_total"
+      ],
+      "unit": "donuts",
+      "description": "total donuts needed for friends"
+    },
+    {
+      "id": "total_donuts",
+      "op": "add",
+      "args": [
+        "total_donuts_for_friends",
+        "donuts_per_friend"
+      ],
+      "unit": "donuts",
+      "description": "total donuts including Andrew's"
+    }
+  ],
+  "target": "total_donuts",
+  "answer_unit": "donuts"
+}

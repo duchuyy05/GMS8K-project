@@ -1,0 +1,58 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "trolls_by_path",
+      "value": 6,
+      "unit": "trolls",
+      "source": "six trolls hiding by the path"
+    },
+    {
+      "id": "less_than_four_times",
+      "value": 4,
+      "unit": "multiplier",
+      "source": "four times that number of trolls"
+    },
+    {
+      "id": "half_as_many",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "half as many trolls hiding in the plains"
+    }
+  ],
+  "steps": [
+    {
+      "id": "trolls_under_bridge",
+      "op": "subtract",
+      "args": [
+        "trolls_by_path",
+        "less_than_four_times"
+      ],
+      "unit": "trolls",
+      "description": "trolls under the bridge are 6 less than four times the trolls by the path"
+    },
+    {
+      "id": "trolls_in_plains",
+      "op": "multiply",
+      "args": [
+        "trolls_under_bridge",
+        "half_as_many"
+      ],
+      "unit": "trolls",
+      "description": "trolls in the plains are half as many as under the bridge"
+    },
+    {
+      "id": "total_trolls",
+      "op": "add",
+      "args": [
+        "trolls_by_path",
+        "trolls_under_bridge",
+        "trolls_in_plains"
+      ],
+      "unit": "trolls",
+      "description": "total trolls counted by adding all locations"
+    }
+  ],
+  "target": "total_trolls",
+  "answer_unit": "trolls"
+}

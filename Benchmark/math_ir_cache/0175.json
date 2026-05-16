@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_students",
+      "value": 40,
+      "unit": "students",
+      "source": "40 students"
+    },
+    {
+      "id": "puppy_percentage",
+      "value": 0.8,
+      "unit": "percent",
+      "source": "80 percent have puppies"
+    },
+    {
+      "id": "parrot_percentage",
+      "value": 0.25,
+      "unit": "percent",
+      "source": "25% also have parrots"
+    }
+  ],
+  "steps": [
+    {
+      "id": "students_with_puppies",
+      "op": "multiply",
+      "args": [
+        "total_students",
+        "puppy_percentage"
+      ],
+      "unit": "students",
+      "description": "students who have puppies"
+    },
+    {
+      "id": "students_with_both",
+      "op": "multiply",
+      "args": [
+        "students_with_puppies",
+        "parrot_percentage"
+      ],
+      "unit": "students",
+      "description": "students who have both puppies and parrots"
+    }
+  ],
+  "target": "students_with_both",
+  "answer_unit": "students"
+}

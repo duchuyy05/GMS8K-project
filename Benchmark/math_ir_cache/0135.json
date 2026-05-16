@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "monthly_rate",
+      "value": 50,
+      "unit": "dollars",
+      "source": "monthly internet rate is $50"
+    },
+    {
+      "id": "months",
+      "value": 4,
+      "unit": "months",
+      "source": "for 4 months"
+    },
+    {
+      "id": "discount_rate",
+      "value": 0.05,
+      "unit": "ratio",
+      "source": "5% discount"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_without_discount",
+      "op": "multiply",
+      "args": [
+        "monthly_rate",
+        "months"
+      ],
+      "unit": "dollars",
+      "description": "total cost without discount for 4 months"
+    },
+    {
+      "id": "discount_amount",
+      "op": "multiply",
+      "args": [
+        "total_without_discount",
+        "discount_rate"
+      ],
+      "unit": "dollars",
+      "description": "amount of discount for early payment"
+    },
+    {
+      "id": "total_paid",
+      "op": "subtract",
+      "args": [
+        "total_without_discount",
+        "discount_amount"
+      ],
+      "unit": "dollars",
+      "description": "total amount paid after discount"
+    }
+  ],
+  "target": "total_paid",
+  "answer_unit": "dollars"
+}

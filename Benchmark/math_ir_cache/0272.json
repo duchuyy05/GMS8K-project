@@ -1,0 +1,117 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "electricity_bill",
+      "value": 60,
+      "unit": "dollars",
+      "source": "electricity bill costs $60"
+    },
+    {
+      "id": "gas_bill",
+      "value": 40,
+      "unit": "dollars",
+      "source": "gas bill was $40"
+    },
+    {
+      "id": "water_bill",
+      "value": 40,
+      "unit": "dollars",
+      "source": "water bill is $40"
+    },
+    {
+      "id": "internet_bill",
+      "value": 25,
+      "unit": "dollars",
+      "source": "internet bill is $25"
+    },
+    {
+      "id": "paid_gas",
+      "value": 30,
+      "unit": "dollars",
+      "source": "paid three-quarters of gas bill"
+    },
+    {
+      "id": "additional_payment_gas",
+      "value": 5,
+      "unit": "dollars",
+      "source": "made another payment of $5 towards gas bill"
+    },
+    {
+      "id": "paid_water",
+      "value": 20,
+      "unit": "dollars",
+      "source": "paid half of water bill"
+    },
+    {
+      "id": "payments_internet",
+      "value": 20,
+      "unit": "dollars",
+      "source": "made 4 payments of $5 towards internet bill"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_paid_gas",
+      "op": "add",
+      "args": [
+        "paid_gas",
+        "additional_payment_gas"
+      ],
+      "unit": "dollars",
+      "description": "total paid towards gas bill"
+    },
+    {
+      "id": "remaining_gas",
+      "op": "subtract",
+      "args": [
+        "gas_bill",
+        "total_paid_gas"
+      ],
+      "unit": "dollars",
+      "description": "remaining amount to pay for gas bill"
+    },
+    {
+      "id": "remaining_water",
+      "op": "subtract",
+      "args": [
+        "water_bill",
+        "paid_water"
+      ],
+      "unit": "dollars",
+      "description": "remaining amount to pay for water bill"
+    },
+    {
+      "id": "remaining_internet",
+      "op": "subtract",
+      "args": [
+        "internet_bill",
+        "payments_internet"
+      ],
+      "unit": "dollars",
+      "description": "remaining amount to pay for internet bill"
+    },
+    {
+      "id": "total_remaining",
+      "op": "add",
+      "args": [
+        "remaining_gas",
+        "remaining_water"
+      ],
+      "unit": "dollars",
+      "description": "total remaining for gas and water bills"
+    },
+    {
+      "id": "total_bills_remaining",
+      "op": "add",
+      "args": [
+        "total_remaining",
+        "remaining_internet"
+      ],
+      "unit": "dollars",
+      "description": "total remaining for all bills"
+    }
+  ],
+  "target": "total_bills_remaining",
+  "answer_unit": "dollars"
+}

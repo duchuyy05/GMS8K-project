@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "morning_milk",
+      "value": 365,
+      "unit": "gallons",
+      "source": "this morning she got 365 gallons of milk"
+    },
+    {
+      "id": "evening_milk",
+      "value": 380,
+      "unit": "gallons",
+      "source": "this evening she got 380 gallons"
+    },
+    {
+      "id": "sold_milk",
+      "value": 612,
+      "unit": "gallons",
+      "source": "sold 612 gallons to the local ice cream factory"
+    },
+    {
+      "id": "leftover_milk",
+      "value": 15,
+      "unit": "gallons",
+      "source": "15 gallons left over from yesterday"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_milk",
+      "op": "add",
+      "args": [
+        "morning_milk",
+        "evening_milk"
+      ],
+      "unit": "gallons",
+      "description": "total milk collected today"
+    },
+    {
+      "id": "total_milk_with_leftover",
+      "op": "add",
+      "args": [
+        "total_milk",
+        "leftover_milk"
+      ],
+      "unit": "gallons",
+      "description": "total milk including leftover from yesterday"
+    },
+    {
+      "id": "remaining_milk",
+      "op": "subtract",
+      "args": [
+        "total_milk_with_leftover",
+        "sold_milk"
+      ],
+      "unit": "gallons",
+      "description": "milk left after selling to the factory"
+    }
+  ],
+  "target": "remaining_milk",
+  "answer_unit": "gallons"
+}

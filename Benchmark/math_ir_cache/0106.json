@@ -1,0 +1,79 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "first_period_days",
+      "value": 180,
+      "unit": "days",
+      "source": "first 180 days"
+    },
+    {
+      "id": "second_period_days",
+      "value": 185,
+      "unit": "days",
+      "source": "remaining days in the first year"
+    },
+    {
+      "id": "daily_food_first_period",
+      "value": 1,
+      "unit": "cups",
+      "source": "1 cup of dog food every day"
+    },
+    {
+      "id": "daily_food_second_period",
+      "value": 2,
+      "unit": "cups",
+      "source": "2 cups of dog food every day"
+    },
+    {
+      "id": "cups_per_bag",
+      "value": 110,
+      "unit": "cups",
+      "source": "one bag of dog food contains 110 cups"
+    }
+  ],
+  "steps": [
+    {
+      "id": "food_first_period",
+      "op": "multiply",
+      "args": [
+        "first_period_days",
+        "daily_food_first_period"
+      ],
+      "unit": "cups",
+      "description": "total food for the first 180 days"
+    },
+    {
+      "id": "food_second_period",
+      "op": "multiply",
+      "args": [
+        "second_period_days",
+        "daily_food_second_period"
+      ],
+      "unit": "cups",
+      "description": "total food for the remaining 185 days"
+    },
+    {
+      "id": "total_food",
+      "op": "add",
+      "args": [
+        "food_first_period",
+        "food_second_period"
+      ],
+      "unit": "cups",
+      "description": "total food consumed in the first year"
+    },
+    {
+      "id": "bags_needed",
+      "op": "divide",
+      "args": [
+        "total_food",
+        "cups_per_bag"
+      ],
+      "unit": "bags",
+      "description": "total bags of dog food needed"
+    }
+  ],
+  "target": "bags_needed",
+  "answer_unit": "bags"
+}

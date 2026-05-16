@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "peter_boxes",
+      "value": 4,
+      "unit": "boxes",
+      "source": "4 boxes"
+    },
+    {
+      "id": "martha_boxes",
+      "value": 7,
+      "unit": "boxes",
+      "source": "7 boxes"
+    },
+    {
+      "id": "peter_total",
+      "value": 64,
+      "unit": "chocolate_bars",
+      "source": "total of 64 chocolate bars"
+    },
+    {
+      "id": "martha_total",
+      "value": 56,
+      "unit": "chocolate_bars",
+      "source": "total of 56 chocolate bars"
+    }
+  ],
+  "steps": [
+    {
+      "id": "peter_bars_per_box",
+      "op": "divide",
+      "args": [
+        "peter_total",
+        "peter_boxes"
+      ],
+      "unit": "chocolate_bars",
+      "description": "chocolate bars per box for Peter"
+    },
+    {
+      "id": "martha_bars_per_box",
+      "op": "divide",
+      "args": [
+        "martha_total",
+        "martha_boxes"
+      ],
+      "unit": "chocolate_bars",
+      "description": "chocolate bars per box for Martha"
+    },
+    {
+      "id": "difference_per_box",
+      "op": "subtract",
+      "args": [
+        "peter_bars_per_box",
+        "martha_bars_per_box"
+      ],
+      "unit": "chocolate_bars",
+      "description": "difference in chocolate bars per box"
+    }
+  ],
+  "target": "difference_per_box",
+  "answer_unit": "chocolate_bars"
+}

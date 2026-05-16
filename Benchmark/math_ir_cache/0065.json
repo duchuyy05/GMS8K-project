@@ -1,0 +1,95 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "jenna_distance",
+      "value": 200,
+      "unit": "miles",
+      "source": "driving the first 200 miles"
+    },
+    {
+      "id": "friend_distance",
+      "value": 100,
+      "unit": "miles",
+      "source": "driving the last 100 miles"
+    },
+    {
+      "id": "jenna_speed",
+      "value": 50,
+      "unit": "miles_per_hour",
+      "source": "Jenna drives 50 miles per hour"
+    },
+    {
+      "id": "friend_speed",
+      "value": 20,
+      "unit": "miles_per_hour",
+      "source": "friend drives 20 miles per hour"
+    },
+    {
+      "id": "break_time_minutes",
+      "value": 30,
+      "unit": "minutes",
+      "source": "30-minute breaks"
+    },
+    {
+      "id": "breaks_count",
+      "value": 2,
+      "unit": "breaks",
+      "source": "2 breaks"
+    }
+  ],
+  "steps": [
+    {
+      "id": "jenna_time",
+      "op": "divide",
+      "args": [
+        "jenna_distance",
+        "jenna_speed"
+      ],
+      "unit": "hours",
+      "description": "time Jenna spends driving"
+    },
+    {
+      "id": "friend_time",
+      "op": "divide",
+      "args": [
+        "friend_distance",
+        "friend_speed"
+      ],
+      "unit": "hours",
+      "description": "time friend spends driving"
+    },
+    {
+      "id": "total_drive_time",
+      "op": "add",
+      "args": [
+        "jenna_time",
+        "friend_time"
+      ],
+      "unit": "hours",
+      "description": "total driving time"
+    },
+    {
+      "id": "total_break_time_hours",
+      "op": "multiply",
+      "args": [
+        "break_time_minutes",
+        "breaks_count"
+      ],
+      "unit": "hours",
+      "description": "total break time in minutes converted to hours"
+    },
+    {
+      "id": "total_trip_time",
+      "op": "add",
+      "args": [
+        "total_drive_time",
+        "total_break_time_hours"
+      ],
+      "unit": "hours",
+      "description": "total time spent on the road trip"
+    }
+  ],
+  "target": "total_trip_time",
+  "answer_unit": "hours"
+}

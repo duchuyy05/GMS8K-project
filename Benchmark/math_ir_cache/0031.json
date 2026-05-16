@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_height_in",
+      "value": 66,
+      "unit": "inches",
+      "source": "John was 66 inches tall"
+    },
+    {
+      "id": "growth_per_month_in",
+      "value": 2,
+      "unit": "inches",
+      "source": "grew 2 inches per month"
+    },
+    {
+      "id": "months",
+      "value": 3,
+      "unit": "months",
+      "source": "for 3 months"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_growth_in",
+      "op": "multiply",
+      "args": [
+        "growth_per_month_in",
+        "months"
+      ],
+      "unit": "inches",
+      "description": "total growth over 3 months"
+    },
+    {
+      "id": "final_height_in",
+      "op": "add",
+      "args": [
+        "initial_height_in",
+        "total_growth_in"
+      ],
+      "unit": "inches",
+      "description": "final height after growth"
+    },
+    {
+      "id": "final_height_ft",
+      "op": "divide",
+      "args": [
+        "final_height_in",
+        12
+      ],
+      "unit": "feet",
+      "description": "convert height from inches to feet"
+    }
+  ],
+  "target": "final_height_ft",
+  "answer_unit": "feet"
+}

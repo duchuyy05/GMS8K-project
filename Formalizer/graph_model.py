@@ -58,12 +58,32 @@ def parse_number(value: object) -> Optional[float]:
         "eighteen": 18,
         "nineteen": 19,
         "twenty": 20,
+        "thirty": 30,
+        "forty": 40,
+        "fifty": 50,
+        "sixty": 60,
+        "seventy": 70,
+        "eighty": 80,
+        "ninety": 90,
     }
     value_norm = normalize_text(value).lower().replace("$", "")
     if not value_norm:
         return None
     if value_norm in word_to_number:
         return float(word_to_number[value_norm])
+    word_parts = value_norm.replace("-", " ").split()
+    if word_parts and all(part in word_to_number or part in {"hundred", "thousand"} for part in word_parts):
+        total = 0
+        current = 0
+        for part in word_parts:
+            if part in word_to_number:
+                current += word_to_number[part]
+            elif part == "hundred":
+                current = max(current, 1) * 100
+            elif part == "thousand":
+                total += max(current, 1) * 1000
+                current = 0
+        return float(total + current)
     raw = value_norm
     if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", raw):
         raw = raw.replace(",", "")
@@ -132,6 +152,8 @@ def to_neo4j_properties(raw: object) -> Dict[str, object]:
         return {}
     props: Dict[str, object] = {}
     for key, value in raw.items():
+        if str(key).startswith("_"):
+            continue
         prop_key = safe_property_key(key)
         prop_value = _neo4j_property_value(value)
         if prop_value is not None:
@@ -157,6 +179,9 @@ def dedupe_edges(edges: List[Edge]) -> List[Edge]:
 
 
 def build_quantity_node_from_edge(edge: Edge) -> Optional[Node]:
+    if edge.properties.get("_expand_quantity_node") is False:
+        return None
+
     value = edge.properties.get("value")
     multiplier = edge.properties.get("multiplier")
     unit = edge.properties.get("item") or edge.properties.get("unit")

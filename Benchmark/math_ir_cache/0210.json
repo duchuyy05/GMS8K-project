@@ -1,0 +1,105 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "weekly_allowance",
+      "value": 50,
+      "unit": "dollars",
+      "source": "weekly allowance was $50"
+    },
+    {
+      "id": "weeks_in_year",
+      "value": 52,
+      "unit": "weeks",
+      "source": "1 year = 52 weeks"
+    },
+    {
+      "id": "hourly_wage",
+      "value": 9,
+      "unit": "dollars_per_hour",
+      "source": "pays $9 an hour"
+    },
+    {
+      "id": "hours_per_week",
+      "value": 30,
+      "unit": "hours",
+      "source": "worked 30 hours a week"
+    },
+    {
+      "id": "self_spending",
+      "value": 35,
+      "unit": "dollars",
+      "source": "spends $35 a week on himself"
+    },
+    {
+      "id": "car_price",
+      "value": 15000,
+      "unit": "dollars",
+      "source": "car he wants to buy is $15,000"
+    }
+  ],
+  "steps": [
+    {
+      "id": "first_year_savings",
+      "op": "multiply",
+      "args": [
+        "weekly_allowance",
+        "weeks_in_year"
+      ],
+      "unit": "dollars",
+      "description": "savings from weekly allowance in the first year"
+    },
+    {
+      "id": "second_year_income",
+      "op": "multiply",
+      "args": [
+        "hourly_wage",
+        "hours_per_week"
+      ],
+      "unit": "dollars",
+      "description": "weekly income from job in the second year"
+    },
+    {
+      "id": "second_year_savings",
+      "op": "subtract",
+      "args": [
+        "second_year_income",
+        "self_spending"
+      ],
+      "unit": "dollars",
+      "description": "net savings from job after spending on himself"
+    },
+    {
+      "id": "total_second_year_savings",
+      "op": "multiply",
+      "args": [
+        "second_year_savings",
+        "weeks_in_year"
+      ],
+      "unit": "dollars",
+      "description": "total savings from the second year"
+    },
+    {
+      "id": "total_savings",
+      "op": "add",
+      "args": [
+        "first_year_savings",
+        "total_second_year_savings"
+      ],
+      "unit": "dollars",
+      "description": "total savings after 2 years"
+    },
+    {
+      "id": "money_needed",
+      "op": "subtract",
+      "args": [
+        "car_price",
+        "total_savings"
+      ],
+      "unit": "dollars",
+      "description": "money needed to buy the car"
+    }
+  ],
+  "target": "money_needed",
+  "answer_unit": "dollars"
+}

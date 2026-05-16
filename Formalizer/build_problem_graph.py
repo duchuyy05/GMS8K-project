@@ -25,7 +25,9 @@ from llm_openrouter import (
 from parsers.legacy_json_parser import extract_graph_from_structured
 from parsers.legacy_text_parser import extract_graph_from_constructed_text
 from parsers.oop_parser import extract_graph_from_oop_model
+from parsers.reasoning_graph import build_display_graph, build_reasoning_graph
 from parsers.semantic_parser import SemanticParser
+from problem_spec import build_problem_spec, format_problem_spec_yaml
 
 
 OOP_PARSERS = {"oop", "llm", "llm_oop"}
@@ -128,7 +130,24 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(str(config.get("debug_out", "Formalizer/graph_debug.json"))),
     )
+    parser.add_argument(
+        "--problem-spec-out",
+        type=Path,
+        default=Path(str(config.get("problem_spec_out", "Formalizer/problem_spec.json"))),
+    )
+    parser.add_argument(
+        "--problem-spec-yaml-out",
+        type=Path,
+        default=Path(str(config.get("problem_spec_yaml_out", "Formalizer/problem_spec.yaml"))),
+    )
     parser.add_argument("--no-debug-out", action="store_true")
+    parser.add_argument("--no-problem-spec-out", action="store_true")
+    parser.add_argument(
+        "--graph-view",
+        choices=("display", "reasoning", "full"),
+        default=str(config.get("graph_view", "display")),
+        help="Use display for clean visualization, reasoning for verifier facts, or full for raw parser/OOP graph.",
+    )
 
     parser.add_argument(
         "--uri",
@@ -157,6 +176,8 @@ def parse_args() -> argparse.Namespace:
         args.dry_run = True
     if bool(config.get("no_debug_out", False)):
         args.no_debug_out = True
+    if bool(config.get("no_problem_spec_out", False)):
+        args.no_problem_spec_out = True
     return args
 
 
@@ -287,7 +308,32 @@ def main() -> None:
         print(f"[warn] Input file is empty: {args.input}")
         return
 
-    backend_name, nodes, edges, sentences, llm_error = run_parser(args, content)
+    backend_name, base_nodes, base_edges, base_sentences, llm_error = run_parser(args, content)
+    nodes, edges, sentences = base_nodes, base_edges, base_sentences
+
+    reasoning_nodes, reasoning_edges, reasoning_sentences = build_reasoning_graph(
+        problem_text=content,
+        problem_id=args.document_id,
+        base_nodes=base_nodes,
+        base_edges=base_edges,
+    )
+    if not args.no_problem_spec_out:
+        problem_spec = build_problem_spec(reasoning_nodes, reasoning_edges)
+        save_json(args.problem_spec_out, problem_spec, "Problem spec")
+        save_text(args.problem_spec_yaml_out, format_problem_spec_yaml(problem_spec), "Problem spec YAML")
+
+    if args.graph_view == "display":
+        nodes, edges, sentences = build_display_graph(
+            problem_text=content,
+            problem_id=args.document_id,
+            base_nodes=base_nodes,
+            base_edges=base_edges,
+        )
+        backend_name = f"{backend_name}+display-view"
+    elif args.graph_view == "reasoning":
+        nodes, edges, sentences = reasoning_nodes, reasoning_edges, reasoning_sentences
+        backend_name = f"{backend_name}+reasoning-view"
+
     print_preview(backend_name, sentences, nodes, edges)
     write_debug_json(
         None if args.no_debug_out else args.debug_out,

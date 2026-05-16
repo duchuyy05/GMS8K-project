@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_employees",
+      "value": 450,
+      "unit": "employees",
+      "source": "total number of employees in a company"
+    },
+    {
+      "id": "monthly_salary",
+      "value": 2000,
+      "unit": "dollars",
+      "source": "each employee earns $2000 per month"
+    },
+    {
+      "id": "laid_off_fraction",
+      "value": 0.3333,
+      "unit": "fraction",
+      "source": "laid off 1/3 of its employees"
+    }
+  ],
+  "steps": [
+    {
+      "id": "laid_off_employees",
+      "op": "multiply",
+      "args": [
+        "total_employees",
+        "laid_off_fraction"
+      ],
+      "unit": "employees",
+      "description": "number of employees laid off"
+    },
+    {
+      "id": "remaining_employees",
+      "op": "subtract",
+      "args": [
+        "total_employees",
+        "laid_off_employees"
+      ],
+      "unit": "employees",
+      "description": "remaining employees after layoffs"
+    },
+    {
+      "id": "total_payment_remaining",
+      "op": "multiply",
+      "args": [
+        "remaining_employees",
+        "monthly_salary"
+      ],
+      "unit": "dollars",
+      "description": "total payment to remaining employees"
+    }
+  ],
+  "target": "total_payment_remaining",
+  "answer_unit": "dollars"
+}

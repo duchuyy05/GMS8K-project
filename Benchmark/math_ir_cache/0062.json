@@ -1,0 +1,67 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "christopher_sword_length",
+      "value": 15,
+      "unit": "inches",
+      "source": "Christopher's sword is 15 inches long"
+    },
+    {
+      "id": "jameson_sword_length_extra",
+      "value": 3,
+      "unit": "inches",
+      "source": "Jameson's sword is 3 inches longer than twice Christopher's sword"
+    },
+    {
+      "id": "june_sword_length_extra",
+      "value": 5,
+      "unit": "inches",
+      "source": "June's sword is 5 inches longer than Jameson's sword"
+    }
+  ],
+  "steps": [
+    {
+      "id": "twice_christopher_sword_length",
+      "op": "multiply",
+      "args": [
+        "christopher_sword_length",
+        2
+      ],
+      "unit": "inches",
+      "description": "twice the length of Christopher's sword"
+    },
+    {
+      "id": "jameson_sword_length",
+      "op": "add",
+      "args": [
+        "twice_christopher_sword_length",
+        "jameson_sword_length_extra"
+      ],
+      "unit": "inches",
+      "description": "Jameson's sword length"
+    },
+    {
+      "id": "june_sword_length",
+      "op": "add",
+      "args": [
+        "jameson_sword_length",
+        "june_sword_length_extra"
+      ],
+      "unit": "inches",
+      "description": "June's sword length"
+    },
+    {
+      "id": "length_difference",
+      "op": "subtract",
+      "args": [
+        "june_sword_length",
+        "christopher_sword_length"
+      ],
+      "unit": "inches",
+      "description": "difference in length between June's and Christopher's swords"
+    }
+  ],
+  "target": "length_difference",
+  "answer_unit": "inches"
+}

@@ -1,0 +1,115 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cars",
+      "value": 2,
+      "unit": "cars",
+      "source": "2 cars"
+    },
+    {
+      "id": "vans",
+      "value": 3,
+      "unit": "vans",
+      "source": "3 vans"
+    },
+    {
+      "id": "people_per_car",
+      "value": 5,
+      "unit": "people",
+      "source": "5 people in each car"
+    },
+    {
+      "id": "people_per_van",
+      "value": 3,
+      "unit": "people",
+      "source": "3 people in each van"
+    },
+    {
+      "id": "max_people_per_car",
+      "value": 6,
+      "unit": "people",
+      "source": "each car can hold a maximum of 6 people"
+    },
+    {
+      "id": "max_people_per_van",
+      "value": 8,
+      "unit": "people",
+      "source": "each van can hold a maximum of 8 people"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_people_in_cars",
+      "op": "multiply",
+      "args": [
+        "cars",
+        "people_per_car"
+      ],
+      "unit": "people",
+      "description": "total people in cars"
+    },
+    {
+      "id": "total_people_in_vans",
+      "op": "multiply",
+      "args": [
+        "vans",
+        "people_per_van"
+      ],
+      "unit": "people",
+      "description": "total people in vans"
+    },
+    {
+      "id": "total_people",
+      "op": "add",
+      "args": [
+        "total_people_in_cars",
+        "total_people_in_vans"
+      ],
+      "unit": "people",
+      "description": "total people in cars and vans"
+    },
+    {
+      "id": "total_capacity_cars",
+      "op": "multiply",
+      "args": [
+        "cars",
+        "max_people_per_car"
+      ],
+      "unit": "people",
+      "description": "total capacity of cars"
+    },
+    {
+      "id": "total_capacity_vans",
+      "op": "multiply",
+      "args": [
+        "vans",
+        "max_people_per_van"
+      ],
+      "unit": "people",
+      "description": "total capacity of vans"
+    },
+    {
+      "id": "total_capacity",
+      "op": "add",
+      "args": [
+        "total_capacity_cars",
+        "total_capacity_vans"
+      ],
+      "unit": "people",
+      "description": "total capacity of cars and vans"
+    },
+    {
+      "id": "additional_capacity",
+      "op": "subtract",
+      "args": [
+        "total_capacity",
+        "total_people"
+      ],
+      "unit": "people",
+      "description": "additional capacity for more people"
+    }
+  ],
+  "target": "additional_capacity",
+  "answer_unit": "people"
+}

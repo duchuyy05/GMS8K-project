@@ -1,0 +1,99 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "monthly_rent",
+      "value": 500,
+      "unit": "dollars",
+      "source": "$500/month to rent a pasture"
+    },
+    {
+      "id": "daily_food_cost",
+      "value": 10,
+      "unit": "dollars",
+      "source": "$10 a day for food"
+    },
+    {
+      "id": "lessons_per_week",
+      "value": 2,
+      "unit": "lessons",
+      "source": "two lessons a week"
+    },
+    {
+      "id": "lesson_cost",
+      "value": 60,
+      "unit": "dollars",
+      "source": "$60/lesson"
+    },
+    {
+      "id": "weeks_per_year",
+      "value": 52,
+      "unit": "weeks",
+      "source": "1 year = 52 weeks"
+    }
+  ],
+  "steps": [
+    {
+      "id": "annual_rent",
+      "op": "multiply",
+      "args": [
+        "monthly_rent",
+        12
+      ],
+      "unit": "dollars",
+      "description": "annual rent for the pasture"
+    },
+    {
+      "id": "annual_food_cost",
+      "op": "multiply",
+      "args": [
+        "daily_food_cost",
+        365
+      ],
+      "unit": "dollars",
+      "description": "annual food cost"
+    },
+    {
+      "id": "weekly_lesson_cost",
+      "op": "multiply",
+      "args": [
+        "lessons_per_week",
+        "lesson_cost"
+      ],
+      "unit": "dollars",
+      "description": "cost of lessons per week"
+    },
+    {
+      "id": "annual_lesson_cost",
+      "op": "multiply",
+      "args": [
+        "weekly_lesson_cost",
+        "weeks_per_year"
+      ],
+      "unit": "dollars",
+      "description": "annual cost of lessons"
+    },
+    {
+      "id": "total_annual_cost",
+      "op": "add",
+      "args": [
+        "annual_rent",
+        "annual_food_cost"
+      ],
+      "unit": "dollars",
+      "description": "total annual cost including rent and food"
+    },
+    {
+      "id": "total_spent_on_pony",
+      "op": "add",
+      "args": [
+        "total_annual_cost",
+        "annual_lesson_cost"
+      ],
+      "unit": "dollars",
+      "description": "total spent on pony including lessons"
+    }
+  ],
+  "target": "total_spent_on_pony",
+  "answer_unit": "dollars"
+}

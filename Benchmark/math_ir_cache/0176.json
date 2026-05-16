@@ -1,0 +1,41 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "spent_amount",
+      "value": 14,
+      "unit": "dollars",
+      "source": "spent $14"
+    },
+    {
+      "id": "spent_percentage",
+      "value": 0.35,
+      "unit": "ratio",
+      "source": "35% of her allowance"
+    }
+  ],
+  "steps": [
+    {
+      "id": "initial_allowance",
+      "op": "divide",
+      "args": [
+        "spent_amount",
+        "spent_percentage"
+      ],
+      "unit": "dollars",
+      "description": "calculate initial allowance from spent amount and percentage"
+    },
+    {
+      "id": "remaining_allowance",
+      "op": "subtract",
+      "args": [
+        "initial_allowance",
+        "spent_amount"
+      ],
+      "unit": "dollars",
+      "description": "calculate remaining allowance after spending"
+    }
+  ],
+  "target": "remaining_allowance",
+  "answer_unit": "dollars"
+}

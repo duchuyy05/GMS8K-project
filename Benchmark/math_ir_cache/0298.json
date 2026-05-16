@@ -1,0 +1,65 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_rows",
+      "value": 10,
+      "unit": "rows",
+      "source": "10 rows"
+    },
+    {
+      "id": "squares_per_row",
+      "value": 15,
+      "unit": "squares",
+      "source": "15 squares in each row"
+    },
+    {
+      "id": "red_rows",
+      "value": 4,
+      "unit": "rows",
+      "source": "4 rows colored red"
+    },
+    {
+      "id": "blue_rows",
+      "value": 4,
+      "unit": "rows",
+      "source": "first 2 and last 2 rows colored blue"
+    },
+    {
+      "id": "colored_rows",
+      "value": 8,
+      "unit": "rows",
+      "source": "4 red rows + 4 blue rows"
+    },
+    {
+      "id": "total_squares",
+      "value": 150,
+      "unit": "squares",
+      "source": "10 rows * 15 squares per row"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_rows",
+      "op": "subtract",
+      "args": [
+        "total_rows",
+        "colored_rows"
+      ],
+      "unit": "rows",
+      "description": "remaining rows after coloring red and blue"
+    },
+    {
+      "id": "green_squares_per_row",
+      "op": "multiply",
+      "args": [
+        "remaining_rows",
+        "squares_per_row"
+      ],
+      "unit": "squares",
+      "description": "squares in remaining rows colored green"
+    }
+  ],
+  "target": "green_squares_per_row",
+  "answer_unit": "squares"
+}

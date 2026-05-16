@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cows",
+      "value": 12,
+      "unit": "cows",
+      "source": "12 cows"
+    },
+    {
+      "id": "sheep",
+      "value": 24,
+      "unit": "sheep",
+      "source": "twice as many sheep as cows"
+    },
+    {
+      "id": "pigs",
+      "value": 72,
+      "unit": "pigs",
+      "source": "3 pigs for every sheep"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_animals_before",
+      "op": "add",
+      "args": [
+        "cows",
+        "sheep"
+      ],
+      "unit": "animals",
+      "description": "total animals before buying pigs"
+    },
+    {
+      "id": "total_animals_after",
+      "op": "add",
+      "args": [
+        "total_animals_before",
+        "pigs"
+      ],
+      "unit": "animals",
+      "description": "total animals after buying pigs"
+    }
+  ],
+  "target": "total_animals_after",
+  "answer_unit": "animals"
+}

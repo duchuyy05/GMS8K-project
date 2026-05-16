@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "loaves",
+      "value": 3,
+      "unit": "loaves",
+      "source": "3 loaves of bread"
+    },
+    {
+      "id": "slices_per_loaf",
+      "value": 20,
+      "unit": "slices",
+      "source": "20 slices per loaf"
+    },
+    {
+      "id": "total_payment",
+      "value": 40,
+      "unit": "dollars",
+      "source": "2 $20 bills"
+    },
+    {
+      "id": "change",
+      "value": 16,
+      "unit": "dollars",
+      "source": "$16 change"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_slices",
+      "op": "multiply",
+      "args": [
+        "loaves",
+        "slices_per_loaf"
+      ],
+      "unit": "slices",
+      "description": "total slices from all loaves"
+    },
+    {
+      "id": "amount_spent",
+      "op": "subtract",
+      "args": [
+        "total_payment",
+        "change"
+      ],
+      "unit": "dollars",
+      "description": "amount spent on bread"
+    },
+    {
+      "id": "cost_per_slice_dollars",
+      "op": "divide",
+      "args": [
+        "amount_spent",
+        "total_slices"
+      ],
+      "unit": "dollars",
+      "description": "cost per slice in dollars"
+    },
+    {
+      "id": "cost_per_slice_cents",
+      "op": "multiply",
+      "args": [
+        "cost_per_slice_dollars",
+        100
+      ],
+      "unit": "cents",
+      "description": "convert cost per slice to cents"
+    }
+  ],
+  "target": "cost_per_slice_cents",
+  "answer_unit": "cents"
+}

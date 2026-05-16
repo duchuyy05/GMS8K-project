@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "carlos_rate",
+      "value": 30,
+      "unit": "dollars_per_hour",
+      "source": "$30 an hour"
+    },
+    {
+      "id": "benji_rate",
+      "value": 18,
+      "unit": "dollars_per_hour",
+      "source": "$18 an hour"
+    },
+    {
+      "id": "carlos_hours",
+      "value": 3,
+      "unit": "hours",
+      "source": "3 hours"
+    },
+    {
+      "id": "benji_hours",
+      "value": 5,
+      "unit": "hours",
+      "source": "5 hours"
+    }
+  ],
+  "steps": [
+    {
+      "id": "carlos_total",
+      "op": "multiply",
+      "args": [
+        "carlos_rate",
+        "carlos_hours"
+      ],
+      "unit": "dollars",
+      "description": "total cost for Carlos"
+    },
+    {
+      "id": "benji_total",
+      "op": "multiply",
+      "args": [
+        "benji_rate",
+        "benji_hours"
+      ],
+      "unit": "dollars",
+      "description": "total cost for Benji"
+    },
+    {
+      "id": "total_cost",
+      "op": "add",
+      "args": [
+        "carlos_total",
+        "benji_total"
+      ],
+      "unit": "dollars",
+      "description": "total cost for both rentals"
+    }
+  ],
+  "target": "total_cost",
+  "answer_unit": "dollars"
+}

@@ -1,0 +1,41 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "phone_cost",
+      "value": 1300,
+      "unit": "dollars",
+      "source": "cost of the phone is $1300"
+    },
+    {
+      "id": "mike_current_amount_ratio",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "has 40% of the amount he needs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "mike_current_amount",
+      "op": "multiply",
+      "args": [
+        "phone_cost",
+        "mike_current_amount_ratio"
+      ],
+      "unit": "dollars",
+      "description": "calculate the amount Mike currently has"
+    },
+    {
+      "id": "mike_needed_amount",
+      "op": "subtract",
+      "args": [
+        "phone_cost",
+        "mike_current_amount"
+      ],
+      "unit": "dollars",
+      "description": "calculate how much more money Mike needs"
+    }
+  ],
+  "target": "mike_needed_amount",
+  "answer_unit": "dollars"
+}

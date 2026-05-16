@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_gold_bars",
+      "value": 60,
+      "unit": "bars",
+      "source": "60 bars of gold"
+    },
+    {
+      "id": "tax_percentage",
+      "value": 0.1,
+      "unit": "ratio",
+      "source": "10% for tax"
+    },
+    {
+      "id": "remaining_after_tax_ratio",
+      "value": 0.9,
+      "unit": "ratio",
+      "source": "90% remains after tax"
+    },
+    {
+      "id": "divorce_loss_ratio",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "loses half in divorce"
+    }
+  ],
+  "steps": [
+    {
+      "id": "gold_bars_for_tax",
+      "op": "percent_of",
+      "args": [
+        "initial_gold_bars",
+        "tax_percentage"
+      ],
+      "unit": "bars",
+      "description": "gold bars used for tax"
+    },
+    {
+      "id": "remaining_after_tax",
+      "op": "subtract",
+      "args": [
+        "initial_gold_bars",
+        "gold_bars_for_tax"
+      ],
+      "unit": "bars",
+      "description": "remaining gold bars after tax"
+    },
+    {
+      "id": "gold_bars_lost_in_divorce",
+      "op": "multiply",
+      "args": [
+        "remaining_after_tax",
+        "divorce_loss_ratio"
+      ],
+      "unit": "bars",
+      "description": "gold bars lost in divorce"
+    },
+    {
+      "id": "gold_bars_left",
+      "op": "subtract",
+      "args": [
+        "remaining_after_tax",
+        "gold_bars_lost_in_divorce"
+      ],
+      "unit": "bars",
+      "description": "gold bars left after divorce"
+    }
+  ],
+  "target": "gold_bars_left",
+  "answer_unit": "bars"
+}

@@ -60,15 +60,7 @@ def extract_graph_from_oop_model(
     problem_text: str,
 ) -> Tuple[Dict[str, Node], List[Edge], List[str]]:
     compact = model_data.get("compact")
-    if isinstance(compact, str) and compact.strip():
-        try:
-            return extract_graph_from_compact(
-                compact.strip(),
-                problem_id=problem_id,
-                problem_text=problem_text,
-            )
-        except ValueError:
-            pass
+    compact_text = compact.strip() if isinstance(compact, str) and compact.strip() else None
 
     nodes: Dict[str, Node] = {}
     edges: List[Edge] = []
@@ -220,6 +212,25 @@ def extract_graph_from_oop_model(
             props["item"] = props["unit"]
 
         edges.append(Edge(source_key, target_key, rel_type, props))
+
+    if compact_text:
+        try:
+            compact_nodes, compact_edges, compact_sentences = extract_graph_from_compact(
+                compact_text,
+                problem_id=problem_id,
+                problem_text=problem_text,
+            )
+            for key, node in compact_nodes.items():
+                if key == problem_key:
+                    nodes[problem_key].properties.update(node.properties)
+                    continue
+                nodes.setdefault(key, node)
+            edges.extend(compact_edges)
+            for sentence in compact_sentences:
+                if sentence not in sentences:
+                    sentences.append(sentence)
+        except ValueError:
+            pass
 
     if not sentences:
         sentences = [s.strip() for s in SENTENCE_SPLIT_RE.split(normalize_text(problem_text)) if s.strip()]

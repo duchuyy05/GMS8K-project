@@ -1,0 +1,99 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "first_store_price",
+      "value": 950,
+      "unit": "dollars",
+      "source": "$950"
+    },
+    {
+      "id": "first_store_discount_percent",
+      "value": 6,
+      "unit": "percent",
+      "source": "6% discount"
+    },
+    {
+      "id": "second_store_price",
+      "value": 920,
+      "unit": "euros",
+      "source": "€920"
+    },
+    {
+      "id": "second_store_discount_percent",
+      "value": 5,
+      "unit": "percent",
+      "source": "5% discount"
+    },
+    {
+      "id": "dollars_to_euros",
+      "value": 1.1,
+      "unit": "conversion_rate",
+      "source": "assumed conversion rate of 1.1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "first_store_discount_amount",
+      "op": "percent_of",
+      "args": [
+        "first_store_price",
+        "first_store_discount_percent"
+      ],
+      "unit": "dollars",
+      "description": "calculate discount amount for first store"
+    },
+    {
+      "id": "first_store_final_price",
+      "op": "subtract",
+      "args": [
+        "first_store_price",
+        "first_store_discount_amount"
+      ],
+      "unit": "dollars",
+      "description": "final price after discount at first store"
+    },
+    {
+      "id": "second_store_discount_amount",
+      "op": "percent_of",
+      "args": [
+        "second_store_price",
+        "second_store_discount_percent"
+      ],
+      "unit": "euros",
+      "description": "calculate discount amount for second store"
+    },
+    {
+      "id": "second_store_final_price",
+      "op": "subtract",
+      "args": [
+        "second_store_price",
+        "second_store_discount_amount"
+      ],
+      "unit": "euros",
+      "description": "final price after discount at second store"
+    },
+    {
+      "id": "second_store_final_price_in_dollars",
+      "op": "multiply",
+      "args": [
+        "second_store_final_price",
+        "dollars_to_euros"
+      ],
+      "unit": "dollars",
+      "description": "convert second store final price to dollars"
+    },
+    {
+      "id": "price_difference",
+      "op": "abs_difference",
+      "args": [
+        "first_store_final_price",
+        "second_store_final_price_in_dollars"
+      ],
+      "unit": "dollars",
+      "description": "calculate the difference in price between the two stores"
+    }
+  ],
+  "target": "price_difference",
+  "answer_unit": "dollars"
+}

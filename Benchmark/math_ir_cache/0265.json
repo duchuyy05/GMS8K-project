@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "prize",
+      "value": 150,
+      "unit": "dollars",
+      "source": "$150 prize"
+    },
+    {
+      "id": "paintings_sold",
+      "value": 3,
+      "unit": "paintings",
+      "source": "3 paintings"
+    },
+    {
+      "id": "price_per_painting",
+      "value": 50,
+      "unit": "dollars",
+      "source": "$50 each"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_from_paintings",
+      "op": "multiply",
+      "args": [
+        "paintings_sold",
+        "price_per_painting"
+      ],
+      "unit": "dollars",
+      "description": "total money from selling paintings"
+    },
+    {
+      "id": "total_money",
+      "op": "add",
+      "args": [
+        "prize",
+        "total_from_paintings"
+      ],
+      "unit": "dollars",
+      "description": "total money from prize and paintings"
+    }
+  ],
+  "target": "total_money",
+  "answer_unit": "dollars"
+}

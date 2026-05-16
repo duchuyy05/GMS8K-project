@@ -1,0 +1,93 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "chocolates_left",
+      "value": 28,
+      "unit": "chocolates",
+      "source": "28 chocolates left"
+    },
+    {
+      "id": "percent_eaten_with_nuts",
+      "value": 0.8,
+      "unit": "ratio",
+      "source": "80% of the ones with nuts"
+    },
+    {
+      "id": "percent_eaten_without_nuts",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "half of the ones without nuts"
+    },
+    {
+      "id": "half",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "half have nuts and half do not"
+    }
+  ],
+  "steps": [
+    {
+      "id": "chocolates_with_nuts",
+      "op": "multiply",
+      "args": [
+        "total_chocolates",
+        "half"
+      ],
+      "unit": "chocolates",
+      "description": "half of the total chocolates have nuts"
+    },
+    {
+      "id": "chocolates_without_nuts",
+      "op": "multiply",
+      "args": [
+        "total_chocolates",
+        "half"
+      ],
+      "unit": "chocolates",
+      "description": "half of the total chocolates do not have nuts"
+    },
+    {
+      "id": "eaten_with_nuts",
+      "op": "multiply",
+      "args": [
+        "chocolates_with_nuts",
+        "percent_eaten_with_nuts"
+      ],
+      "unit": "chocolates",
+      "description": "80% of the chocolates with nuts are eaten"
+    },
+    {
+      "id": "eaten_without_nuts",
+      "op": "multiply",
+      "args": [
+        "chocolates_without_nuts",
+        "percent_eaten_without_nuts"
+      ],
+      "unit": "chocolates",
+      "description": "half of the chocolates without nuts are eaten"
+    },
+    {
+      "id": "total_eaten",
+      "op": "add",
+      "args": [
+        "eaten_with_nuts",
+        "eaten_without_nuts"
+      ],
+      "unit": "chocolates",
+      "description": "total chocolates eaten"
+    },
+    {
+      "id": "total_chocolates",
+      "op": "add",
+      "args": [
+        "chocolates_left",
+        "total_eaten"
+      ],
+      "unit": "chocolates",
+      "description": "total chocolates is the sum of chocolates left and total eaten"
+    }
+  ],
+  "target": "total_chocolates",
+  "answer_unit": "chocolates"
+}

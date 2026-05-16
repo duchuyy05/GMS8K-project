@@ -1,0 +1,73 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "packs",
+      "value": 15,
+      "unit": "packs",
+      "source": "15 packs"
+    },
+    {
+      "id": "pieces_per_pack",
+      "value": 60,
+      "unit": "pieces",
+      "source": "60 pieces per pack"
+    },
+    {
+      "id": "packs_kept",
+      "value": 2,
+      "unit": "packs",
+      "source": "kept 2 packs"
+    },
+    {
+      "id": "friends",
+      "value": 10,
+      "unit": "friends",
+      "source": "gave to 10 friends"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_pieces",
+      "op": "multiply",
+      "args": [
+        "packs",
+        "pieces_per_pack"
+      ],
+      "unit": "pieces",
+      "description": "total pieces of sweets"
+    },
+    {
+      "id": "remaining_packs",
+      "op": "subtract",
+      "args": [
+        "packs",
+        "packs_kept"
+      ],
+      "unit": "packs",
+      "description": "packs given away"
+    },
+    {
+      "id": "pieces_given_away",
+      "op": "multiply",
+      "args": [
+        "remaining_packs",
+        "pieces_per_pack"
+      ],
+      "unit": "pieces",
+      "description": "total pieces given away"
+    },
+    {
+      "id": "pieces_per_friend",
+      "op": "divide",
+      "args": [
+        "pieces_given_away",
+        "friends"
+      ],
+      "unit": "pieces",
+      "description": "pieces of sweets each friend receives"
+    }
+  ],
+  "target": "pieces_per_friend",
+  "answer_unit": "pieces"
+}

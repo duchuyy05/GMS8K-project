@@ -1,0 +1,127 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_guppies",
+      "value": 94,
+      "unit": "fish",
+      "source": "94 guppies"
+    },
+    {
+      "id": "initial_angelfish",
+      "value": 76,
+      "unit": "fish",
+      "source": "76 angelfish"
+    },
+    {
+      "id": "initial_tiger_sharks",
+      "value": 89,
+      "unit": "fish",
+      "source": "89 tiger sharks"
+    },
+    {
+      "id": "initial_oscar_fish",
+      "value": 58,
+      "unit": "fish",
+      "source": "58 Oscar fish"
+    },
+    {
+      "id": "sold_guppies",
+      "value": 30,
+      "unit": "fish",
+      "source": "sold 30 guppies"
+    },
+    {
+      "id": "sold_angelfish",
+      "value": 48,
+      "unit": "fish",
+      "source": "sold 48 angelfish"
+    },
+    {
+      "id": "sold_tiger_sharks",
+      "value": 17,
+      "unit": "fish",
+      "source": "sold 17 tiger sharks"
+    },
+    {
+      "id": "sold_oscar_fish",
+      "value": 24,
+      "unit": "fish",
+      "source": "sold 24 Oscar fish"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_guppies",
+      "op": "subtract",
+      "args": [
+        "initial_guppies",
+        "sold_guppies"
+      ],
+      "unit": "fish",
+      "description": "remaining guppies after selling"
+    },
+    {
+      "id": "remaining_angelfish",
+      "op": "subtract",
+      "args": [
+        "initial_angelfish",
+        "sold_angelfish"
+      ],
+      "unit": "fish",
+      "description": "remaining angelfish after selling"
+    },
+    {
+      "id": "remaining_tiger_sharks",
+      "op": "subtract",
+      "args": [
+        "initial_tiger_sharks",
+        "sold_tiger_sharks"
+      ],
+      "unit": "fish",
+      "description": "remaining tiger sharks after selling"
+    },
+    {
+      "id": "remaining_oscar_fish",
+      "op": "subtract",
+      "args": [
+        "initial_oscar_fish",
+        "sold_oscar_fish"
+      ],
+      "unit": "fish",
+      "description": "remaining Oscar fish after selling"
+    },
+    {
+      "id": "total_remaining_fish",
+      "op": "add",
+      "args": [
+        "remaining_guppies",
+        "remaining_angelfish"
+      ],
+      "unit": "fish",
+      "description": "total remaining fish after selling guppies and angelfish"
+    },
+    {
+      "id": "total_remaining_fish_with_tiger_sharks",
+      "op": "add",
+      "args": [
+        "total_remaining_fish",
+        "remaining_tiger_sharks"
+      ],
+      "unit": "fish",
+      "description": "total remaining fish after adding tiger sharks"
+    },
+    {
+      "id": "total_remaining_fish_final",
+      "op": "add",
+      "args": [
+        "total_remaining_fish_with_tiger_sharks",
+        "remaining_oscar_fish"
+      ],
+      "unit": "fish",
+      "description": "total remaining fish after adding Oscar fish"
+    }
+  ],
+  "target": "total_remaining_fish_final",
+  "answer_unit": "fish"
+}

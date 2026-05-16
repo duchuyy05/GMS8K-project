@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "acres_bought",
+      "value": 4,
+      "unit": "acres",
+      "source": "4 acres"
+    },
+    {
+      "id": "price_per_acre",
+      "value": 1863,
+      "unit": "dollars_per_acre",
+      "source": "$1,863 per acre"
+    },
+    {
+      "id": "lots_created",
+      "value": 9,
+      "unit": "lots",
+      "source": "split into 9 lots"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cost",
+      "op": "multiply",
+      "args": [
+        "acres_bought",
+        "price_per_acre"
+      ],
+      "unit": "dollars",
+      "description": "total cost of land"
+    },
+    {
+      "id": "price_per_lot",
+      "op": "divide",
+      "args": [
+        "total_cost",
+        "lots_created"
+      ],
+      "unit": "dollars",
+      "description": "price per lot to break even"
+    }
+  ],
+  "target": "price_per_lot",
+  "answer_unit": "dollars"
+}

@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "avocados_per_batch",
+      "value": 4,
+      "unit": "avocados",
+      "source": "each batch requires 4 avocados"
+    },
+    {
+      "id": "people_per_batch",
+      "value": 6,
+      "unit": "people",
+      "source": "each batch serves about 6 people"
+    },
+    {
+      "id": "total_people",
+      "value": 42,
+      "unit": "people",
+      "source": "42 people at the party"
+    }
+  ],
+  "steps": [
+    {
+      "id": "batches_needed",
+      "op": "divide",
+      "args": [
+        "total_people",
+        "people_per_batch"
+      ],
+      "unit": "batches",
+      "description": "calculate the number of batches needed"
+    },
+    {
+      "id": "total_avocados_needed",
+      "op": "multiply",
+      "args": [
+        "batches_needed",
+        "avocados_per_batch"
+      ],
+      "unit": "avocados",
+      "description": "calculate the total avocados needed"
+    }
+  ],
+  "target": "total_avocados_needed",
+  "answer_unit": "avocados"
+}

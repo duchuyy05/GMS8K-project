@@ -1,0 +1,58 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "dora_age",
+      "value": 15,
+      "unit": "years",
+      "source": "Dora is 15 years old"
+    },
+    {
+      "id": "father_age_offset",
+      "value": 8,
+      "unit": "years",
+      "source": "eight more than twice Dora's age"
+    },
+    {
+      "id": "mother_age_offset",
+      "value": 4,
+      "unit": "years",
+      "source": "four years younger than Dora's father"
+    }
+  ],
+  "steps": [
+    {
+      "id": "father_age",
+      "op": "add",
+      "args": [
+        "father_age_offset",
+        "multiply(2,dora_age)"
+      ],
+      "unit": "years",
+      "description": "father's age is eight more than twice Dora's age"
+    },
+    {
+      "id": "mother_age",
+      "op": "subtract",
+      "args": [
+        "father_age",
+        "mother_age_offset"
+      ],
+      "unit": "years",
+      "description": "mother's age is four years younger than father's age"
+    },
+    {
+      "id": "total_age",
+      "op": "add",
+      "args": [
+        "dora_age",
+        "father_age",
+        "mother_age"
+      ],
+      "unit": "years",
+      "description": "total combined age of Dora, her father, and her mother"
+    }
+  ],
+  "target": "total_age",
+  "answer_unit": "years"
+}

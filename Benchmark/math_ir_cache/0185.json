@@ -1,0 +1,89 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "twenty_dollar_bills",
+      "value": 2,
+      "unit": "dollars",
+      "source": "2 twenty dollar bills"
+    },
+    {
+      "id": "squirt_gun_price",
+      "value": 2,
+      "unit": "dollars",
+      "source": "$2 each"
+    },
+    {
+      "id": "squirt_gun_count",
+      "value": 6,
+      "unit": "squirt_guns",
+      "source": "6 squirt guns"
+    },
+    {
+      "id": "water_balloon_price",
+      "value": 3,
+      "unit": "dollars",
+      "source": "$3 each"
+    },
+    {
+      "id": "water_balloon_count",
+      "value": 3,
+      "unit": "packs",
+      "source": "3 packs of water balloons"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_money",
+      "op": "multiply",
+      "args": [
+        "twenty_dollar_bills",
+        "20"
+      ],
+      "unit": "dollars",
+      "description": "total money from twenty dollar bills"
+    },
+    {
+      "id": "total_squirt_gun_cost",
+      "op": "multiply",
+      "args": [
+        "squirt_gun_price",
+        "squirt_gun_count"
+      ],
+      "unit": "dollars",
+      "description": "total cost for squirt guns"
+    },
+    {
+      "id": "total_water_balloon_cost",
+      "op": "multiply",
+      "args": [
+        "water_balloon_price",
+        "water_balloon_count"
+      ],
+      "unit": "dollars",
+      "description": "total cost for water balloons"
+    },
+    {
+      "id": "total_spent",
+      "op": "add",
+      "args": [
+        "total_squirt_gun_cost",
+        "total_water_balloon_cost"
+      ],
+      "unit": "dollars",
+      "description": "total amount spent on squirt guns and water balloons"
+    },
+    {
+      "id": "money_left",
+      "op": "subtract",
+      "args": [
+        "total_money",
+        "total_spent"
+      ],
+      "unit": "dollars",
+      "description": "money left after purchases"
+    }
+  ],
+  "target": "money_left",
+  "answer_unit": "dollars"
+}

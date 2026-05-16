@@ -1,0 +1,145 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "one_dollar_bills",
+      "value": 7,
+      "unit": "dollars",
+      "source": "7 one-dollar bills"
+    },
+    {
+      "id": "five_dollar_bills",
+      "value": 4,
+      "unit": "dollars",
+      "source": "4 five-dollar bills"
+    },
+    {
+      "id": "ten_dollar_bills",
+      "value": 2,
+      "unit": "dollars",
+      "source": "2 ten-dollar bills"
+    },
+    {
+      "id": "twenty_dollar_bills",
+      "value": 1,
+      "unit": "dollars",
+      "source": "1 twenty-dollar bill"
+    },
+    {
+      "id": "peanut_cost_per_pound",
+      "value": 3,
+      "unit": "dollars",
+      "source": "$3 a pound"
+    },
+    {
+      "id": "change_left",
+      "value": 4,
+      "unit": "dollars",
+      "source": "$4 in change"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_one_dollar",
+      "op": "multiply",
+      "args": [
+        "one_dollar_bills",
+        1
+      ],
+      "unit": "dollars",
+      "description": "total from one-dollar bills"
+    },
+    {
+      "id": "total_five_dollar",
+      "op": "multiply",
+      "args": [
+        "five_dollar_bills",
+        5
+      ],
+      "unit": "dollars",
+      "description": "total from five-dollar bills"
+    },
+    {
+      "id": "total_ten_dollar",
+      "op": "multiply",
+      "args": [
+        "ten_dollar_bills",
+        10
+      ],
+      "unit": "dollars",
+      "description": "total from ten-dollar bills"
+    },
+    {
+      "id": "total_twenty_dollar",
+      "op": "multiply",
+      "args": [
+        "twenty_dollar_bills",
+        20
+      ],
+      "unit": "dollars",
+      "description": "total from twenty-dollar bills"
+    },
+    {
+      "id": "total_money",
+      "op": "add",
+      "args": [
+        "total_one_dollar",
+        "total_five_dollar"
+      ],
+      "unit": "dollars",
+      "description": "total from one and five dollar bills"
+    },
+    {
+      "id": "total_money",
+      "op": "add",
+      "args": [
+        "total_money",
+        "total_ten_dollar"
+      ],
+      "unit": "dollars",
+      "description": "add total from ten dollar bills"
+    },
+    {
+      "id": "total_money",
+      "op": "add",
+      "args": [
+        "total_money",
+        "total_twenty_dollar"
+      ],
+      "unit": "dollars",
+      "description": "add total from twenty dollar bills"
+    },
+    {
+      "id": "money_spent",
+      "op": "subtract",
+      "args": [
+        "total_money",
+        "change_left"
+      ],
+      "unit": "dollars",
+      "description": "money spent on peanuts"
+    },
+    {
+      "id": "pounds_of_peanuts",
+      "op": "divide",
+      "args": [
+        "money_spent",
+        "peanut_cost_per_pound"
+      ],
+      "unit": "pounds",
+      "description": "pounds of peanuts bought"
+    },
+    {
+      "id": "average_per_day",
+      "op": "divide",
+      "args": [
+        "pounds_of_peanuts",
+        7
+      ],
+      "unit": "pounds",
+      "description": "average pounds eaten per day"
+    }
+  ],
+  "target": "average_per_day",
+  "answer_unit": "pounds"
+}

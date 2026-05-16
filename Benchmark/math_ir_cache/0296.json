@@ -1,0 +1,86 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "first_type_boxes",
+      "value": 50,
+      "unit": "boxes",
+      "source": "50 boxes of the first type"
+    },
+    {
+      "id": "second_type_boxes",
+      "value": 80,
+      "unit": "boxes",
+      "source": "80 boxes of the second type"
+    },
+    {
+      "id": "third_type_boxes",
+      "value": 70,
+      "unit": "boxes",
+      "source": "70 boxes of the third type"
+    },
+    {
+      "id": "first_type_cookies_per_box",
+      "value": 12,
+      "unit": "cookies",
+      "source": "12 cookies per box"
+    },
+    {
+      "id": "second_type_cookies_per_box",
+      "value": 20,
+      "unit": "cookies",
+      "source": "20 cookies per box"
+    },
+    {
+      "id": "third_type_cookies_per_box",
+      "value": 16,
+      "unit": "cookies",
+      "source": "16 cookies per box"
+    }
+  ],
+  "steps": [
+    {
+      "id": "first_type_cookies",
+      "op": "multiply",
+      "args": [
+        "first_type_boxes",
+        "first_type_cookies_per_box"
+      ],
+      "unit": "cookies",
+      "description": "total cookies from the first type"
+    },
+    {
+      "id": "second_type_cookies",
+      "op": "multiply",
+      "args": [
+        "second_type_boxes",
+        "second_type_cookies_per_box"
+      ],
+      "unit": "cookies",
+      "description": "total cookies from the second type"
+    },
+    {
+      "id": "third_type_cookies",
+      "op": "multiply",
+      "args": [
+        "third_type_boxes",
+        "third_type_cookies_per_box"
+      ],
+      "unit": "cookies",
+      "description": "total cookies from the third type"
+    },
+    {
+      "id": "total_cookies",
+      "op": "add",
+      "args": [
+        "first_type_cookies",
+        "second_type_cookies",
+        "third_type_cookies"
+      ],
+      "unit": "cookies",
+      "description": "total cookies sold"
+    }
+  ],
+  "target": "total_cookies",
+  "answer_unit": "cookies"
+}

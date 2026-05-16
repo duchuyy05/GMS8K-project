@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_orchards",
+      "value": 16,
+      "unit": "orchards",
+      "source": "sixteen orchards"
+    },
+    {
+      "id": "lemons_orchards",
+      "value": 8,
+      "unit": "orchards",
+      "source": "eight orchards for lemons"
+    },
+    {
+      "id": "oranges_orchards",
+      "value": 4,
+      "unit": "orchards",
+      "source": "half as many orchards as lemons"
+    }
+  ],
+  "steps": [
+    {
+      "id": "remaining_orchards",
+      "op": "subtract",
+      "args": [
+        "total_orchards",
+        "lemons_orchards"
+      ],
+      "unit": "orchards",
+      "description": "remaining orchards after lemons"
+    },
+    {
+      "id": "limes_grapefruits_split",
+      "op": "divide",
+      "args": [
+        "remaining_orchards",
+        2
+      ],
+      "unit": "orchards",
+      "description": "limes and grapefruits split the remaining orchards"
+    }
+  ],
+  "target": "limes_grapefruits_split",
+  "answer_unit": "orchards"
+}

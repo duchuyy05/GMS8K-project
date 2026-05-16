@@ -1,0 +1,99 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "mac_download_time",
+      "value": 10,
+      "unit": "minutes",
+      "source": "spent 10 minutes downloading the Mac version"
+    },
+    {
+      "id": "windows_download_time",
+      "value": 30,
+      "unit": "minutes",
+      "source": "three times as long to download the Windows version"
+    },
+    {
+      "id": "audio_glitch_time",
+      "value": 8,
+      "unit": "minutes",
+      "source": "audio glitched twice for 4 minutes each time"
+    },
+    {
+      "id": "video_glitch_time",
+      "value": 6,
+      "unit": "minutes",
+      "source": "video glitched once for 6 minutes"
+    },
+    {
+      "id": "total_glitch_time",
+      "value": 14,
+      "unit": "minutes",
+      "source": "total glitch time"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_download_time",
+      "op": "add",
+      "args": [
+        "mac_download_time",
+        "windows_download_time"
+      ],
+      "unit": "minutes",
+      "description": "total time spent downloading Zoom"
+    },
+    {
+      "id": "total_glitch_time",
+      "op": "add",
+      "args": [
+        "audio_glitch_time",
+        "video_glitch_time"
+      ],
+      "unit": "minutes",
+      "description": "total time spent on glitches"
+    },
+    {
+      "id": "talking_with_glitches_time",
+      "op": "divide",
+      "args": [
+        "total_glitch_time",
+        2
+      ],
+      "unit": "minutes",
+      "description": "time spent talking with glitches"
+    },
+    {
+      "id": "talking_without_glitches_time",
+      "op": "multiply",
+      "args": [
+        "talking_with_glitches_time",
+        2
+      ],
+      "unit": "minutes",
+      "description": "time spent talking without glitches"
+    },
+    {
+      "id": "total_talking_time",
+      "op": "add",
+      "args": [
+        "talking_with_glitches_time",
+        "talking_without_glitches_time"
+      ],
+      "unit": "minutes",
+      "description": "total time spent talking"
+    },
+    {
+      "id": "total_time_spent",
+      "op": "add",
+      "args": [
+        "total_download_time",
+        "total_talking_time"
+      ],
+      "unit": "minutes",
+      "description": "total time spent downloading and talking"
+    }
+  ],
+  "target": "total_time_spent",
+  "answer_unit": "minutes"
+}

@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "weight_plate_count",
+      "value": 10,
+      "unit": "plates",
+      "source": "10 weight plates"
+    },
+    {
+      "id": "weight_per_plate",
+      "value": 30,
+      "unit": "pounds",
+      "source": "each weighing 30 pounds"
+    },
+    {
+      "id": "additional_weight_percent",
+      "value": 0.2,
+      "unit": "percent",
+      "source": "20% heavier"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_weight",
+      "op": "multiply",
+      "args": [
+        "weight_plate_count",
+        "weight_per_plate"
+      ],
+      "unit": "pounds",
+      "description": "total weight of the plates"
+    },
+    {
+      "id": "additional_weight",
+      "op": "multiply",
+      "args": [
+        "total_weight",
+        "additional_weight_percent"
+      ],
+      "unit": "pounds",
+      "description": "additional weight due to technology"
+    },
+    {
+      "id": "felt_weight",
+      "op": "add",
+      "args": [
+        "total_weight",
+        "additional_weight"
+      ],
+      "unit": "pounds",
+      "description": "total weight felt when being lowered"
+    }
+  ],
+  "target": "felt_weight",
+  "answer_unit": "pounds"
+}

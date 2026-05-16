@@ -1,0 +1,151 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "initial_money",
+      "value": 6000,
+      "unit": "dollars",
+      "source": "Theo has $6000"
+    },
+    {
+      "id": "suit_cost",
+      "value": 100,
+      "unit": "dollars",
+      "source": "$100 each for business suits"
+    },
+    {
+      "id": "suit_count",
+      "value": 6,
+      "unit": "suits",
+      "source": "buys 6 business suits"
+    },
+    {
+      "id": "suitcase_cost",
+      "value": 50,
+      "unit": "dollars",
+      "source": "$50 each for suitcases"
+    },
+    {
+      "id": "suitcase_count",
+      "value": 3,
+      "unit": "suitcases",
+      "source": "buys 3 suitcases"
+    },
+    {
+      "id": "savings",
+      "value": 2000,
+      "unit": "dollars",
+      "source": "wishes to save $2000"
+    },
+    {
+      "id": "flight_ticket_extra",
+      "value": 700,
+      "unit": "dollars",
+      "source": "costs $700 more than 5 times a suit"
+    },
+    {
+      "id": "suits_total_cost",
+      "value": 0,
+      "unit": "dollars",
+      "source": "total cost of suits"
+    },
+    {
+      "id": "suitcases_total_cost",
+      "value": 0,
+      "unit": "dollars",
+      "source": "total cost of suitcases"
+    },
+    {
+      "id": "flight_ticket_cost",
+      "value": 0,
+      "unit": "dollars",
+      "source": "cost of flight ticket"
+    },
+    {
+      "id": "total_spent",
+      "value": 0,
+      "unit": "dollars",
+      "source": "total spent on suits, suitcases, and flight"
+    },
+    {
+      "id": "gifts_budget",
+      "value": 0,
+      "unit": "dollars",
+      "source": "amount left for gifts"
+    }
+  ],
+  "steps": [
+    {
+      "id": "suits_total_cost",
+      "op": "multiply",
+      "args": [
+        "suit_cost",
+        "suit_count"
+      ],
+      "unit": "dollars",
+      "description": "total cost of business suits"
+    },
+    {
+      "id": "suitcases_total_cost",
+      "op": "multiply",
+      "args": [
+        "suitcase_cost",
+        "suitcase_count"
+      ],
+      "unit": "dollars",
+      "description": "total cost of suitcases"
+    },
+    {
+      "id": "flight_ticket_cost",
+      "op": "add",
+      "args": [
+        "suits_total_cost",
+        "flight_ticket_extra"
+      ],
+      "unit": "dollars",
+      "description": "cost of flight ticket based on suits"
+    },
+    {
+      "id": "total_spent",
+      "op": "add",
+      "args": [
+        "suits_total_cost",
+        "suitcases_total_cost"
+      ],
+      "unit": "dollars",
+      "description": "total spent on suits and suitcases"
+    },
+    {
+      "id": "total_spent",
+      "op": "add",
+      "args": [
+        "total_spent",
+        "flight_ticket_cost"
+      ],
+      "unit": "dollars",
+      "description": "total spent including flight ticket"
+    },
+    {
+      "id": "gifts_budget",
+      "op": "subtract",
+      "args": [
+        "initial_money",
+        "total_spent"
+      ],
+      "unit": "dollars",
+      "description": "amount left for gifts after spending and savings"
+    },
+    {
+      "id": "gifts_budget",
+      "op": "subtract",
+      "args": [
+        "gifts_budget",
+        "savings"
+      ],
+      "unit": "dollars",
+      "description": "subtract savings from gifts budget"
+    }
+  ],
+  "target": "gifts_budget",
+  "answer_unit": "dollars"
+}

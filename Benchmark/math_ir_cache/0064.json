@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "final_money",
+      "value": 40,
+      "unit": "dollars",
+      "source": "left with $40"
+    },
+    {
+      "id": "entertainment",
+      "value": 20,
+      "unit": "dollars",
+      "source": "spending $20"
+    },
+    {
+      "id": "after_food_remaining_ratio",
+      "value": 0.4,
+      "unit": "ratio",
+      "source": "spent 60%, so 40% remains"
+    },
+    {
+      "id": "after_phone_remaining_ratio",
+      "value": 0.75,
+      "unit": "ratio",
+      "source": "spent 25% of remainder, so 75% remains"
+    }
+  ],
+  "steps": [
+    {
+      "id": "before_entertainment",
+      "op": "add",
+      "args": [
+        "final_money",
+        "entertainment"
+      ],
+      "unit": "dollars",
+      "description": "money before entertainment"
+    },
+    {
+      "id": "before_phone",
+      "op": "divide",
+      "args": [
+        "before_entertainment",
+        "after_phone_remaining_ratio"
+      ],
+      "unit": "dollars",
+      "description": "money before phone bill"
+    },
+    {
+      "id": "initial_money",
+      "op": "divide",
+      "args": [
+        "before_phone",
+        "after_food_remaining_ratio"
+      ],
+      "unit": "dollars",
+      "description": "initial money before food spending"
+    }
+  ],
+  "target": "initial_money",
+  "answer_unit": "dollars"
+}

@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "john_candies",
+      "value": 54,
+      "unit": "candies",
+      "source": "John has 54 candies"
+    },
+    {
+      "id": "james_extra_candies",
+      "value": 6,
+      "unit": "candies",
+      "source": "James has 6 more candies than Robert"
+    },
+    {
+      "id": "john_to_robert_ratio",
+      "value": 2,
+      "unit": "ratio",
+      "source": "John has twice as many candies as Robert"
+    }
+  ],
+  "steps": [
+    {
+      "id": "robert_candies",
+      "op": "divide",
+      "args": [
+        "john_candies",
+        "john_to_robert_ratio"
+      ],
+      "unit": "candies",
+      "description": "Robert's candies calculated from John's"
+    },
+    {
+      "id": "james_candies",
+      "op": "add",
+      "args": [
+        "robert_candies",
+        "james_extra_candies"
+      ],
+      "unit": "candies",
+      "description": "James's candies calculated from Robert's"
+    },
+    {
+      "id": "candies_difference",
+      "op": "subtract",
+      "args": [
+        "john_candies",
+        "james_candies"
+      ],
+      "unit": "candies",
+      "description": "Difference in candies between John and James"
+    }
+  ],
+  "target": "candies_difference",
+  "answer_unit": "candies"
+}

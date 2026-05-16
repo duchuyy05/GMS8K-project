@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "barks_per_dog_per_minute",
+      "value": 30,
+      "unit": "barks_per_minute",
+      "source": "30 times per minute"
+    },
+    {
+      "id": "number_of_dogs",
+      "value": 2,
+      "unit": "dogs",
+      "source": "2 dogs"
+    },
+    {
+      "id": "time_minutes",
+      "value": 10,
+      "unit": "minutes",
+      "source": "after 10 minutes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_barks_per_minute",
+      "op": "multiply",
+      "args": [
+        "barks_per_dog_per_minute",
+        "number_of_dogs"
+      ],
+      "unit": "barks_per_minute",
+      "description": "total barks from 2 dogs per minute"
+    },
+    {
+      "id": "total_barks",
+      "op": "multiply",
+      "args": [
+        "total_barks_per_minute",
+        "time_minutes"
+      ],
+      "unit": "barks",
+      "description": "total barks after 10 minutes"
+    }
+  ],
+  "target": "total_barks",
+  "answer_unit": "barks"
+}

@@ -1,0 +1,127 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "monthly_income",
+      "value": 3200,
+      "unit": "dollars",
+      "source": "makes $3200.00 every month"
+    },
+    {
+      "id": "rent",
+      "value": 1250,
+      "unit": "dollars",
+      "source": "$1250 for rent"
+    },
+    {
+      "id": "utilities",
+      "value": 150,
+      "unit": "dollars",
+      "source": "$150 on utilities"
+    },
+    {
+      "id": "retirement_savings",
+      "value": 400,
+      "unit": "dollars",
+      "source": "$400 into retirement & savings accounts"
+    },
+    {
+      "id": "groceries",
+      "value": 300,
+      "unit": "dollars",
+      "source": "$300.00 on groceries/eating out"
+    },
+    {
+      "id": "insurance",
+      "value": 200,
+      "unit": "dollars",
+      "source": "$200 for insurance"
+    },
+    {
+      "id": "miscellaneous",
+      "value": 200,
+      "unit": "dollars",
+      "source": "$200 for miscellaneous expenses"
+    },
+    {
+      "id": "car_payment",
+      "value": 350,
+      "unit": "dollars",
+      "source": "monthly car payment of $350"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_bills",
+      "op": "add",
+      "args": [
+        "rent",
+        "utilities"
+      ],
+      "unit": "dollars",
+      "description": "total of rent and utilities"
+    },
+    {
+      "id": "total_bills_2",
+      "op": "add",
+      "args": [
+        "total_bills",
+        "retirement_savings"
+      ],
+      "unit": "dollars",
+      "description": "adding retirement savings"
+    },
+    {
+      "id": "total_bills_3",
+      "op": "add",
+      "args": [
+        "total_bills_2",
+        "groceries"
+      ],
+      "unit": "dollars",
+      "description": "adding groceries"
+    },
+    {
+      "id": "total_bills_4",
+      "op": "add",
+      "args": [
+        "total_bills_3",
+        "insurance"
+      ],
+      "unit": "dollars",
+      "description": "adding insurance"
+    },
+    {
+      "id": "total_bills_5",
+      "op": "add",
+      "args": [
+        "total_bills_4",
+        "miscellaneous"
+      ],
+      "unit": "dollars",
+      "description": "adding miscellaneous expenses"
+    },
+    {
+      "id": "remaining_after_bills",
+      "op": "subtract",
+      "args": [
+        "monthly_income",
+        "total_bills_5"
+      ],
+      "unit": "dollars",
+      "description": "remaining money after all bills"
+    },
+    {
+      "id": "remaining_for_gas_and_maintenance",
+      "op": "subtract",
+      "args": [
+        "remaining_after_bills",
+        "car_payment"
+      ],
+      "unit": "dollars",
+      "description": "remaining money after car payment"
+    }
+  ],
+  "target": "remaining_for_gas_and_maintenance",
+  "answer_unit": "dollars"
+}

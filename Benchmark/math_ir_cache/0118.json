@@ -1,0 +1,115 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "packs_of_soda",
+      "value": 3,
+      "unit": "packs",
+      "source": "3 12-packs of soda"
+    },
+    {
+      "id": "sodas_per_pack",
+      "value": 12,
+      "unit": "sodas_per_pack",
+      "source": "12 sodas per pack"
+    },
+    {
+      "id": "total_people",
+      "value": 6,
+      "unit": "people",
+      "source": "6 people at the party"
+    },
+    {
+      "id": "half_people",
+      "value": 3,
+      "unit": "people",
+      "source": "half of the people have 3 sodas each"
+    },
+    {
+      "id": "two_people",
+      "value": 2,
+      "unit": "people",
+      "source": "2 of the people have 4 sodas"
+    },
+    {
+      "id": "one_person",
+      "value": 1,
+      "unit": "people",
+      "source": "1 person has 5 sodas"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_sodas",
+      "op": "multiply",
+      "args": [
+        "packs_of_soda",
+        "sodas_per_pack"
+      ],
+      "unit": "sodas",
+      "description": "total sodas from packs"
+    },
+    {
+      "id": "sodas_half_people",
+      "op": "multiply",
+      "args": [
+        "half_people",
+        3
+      ],
+      "unit": "sodas",
+      "description": "sodas consumed by half of the people"
+    },
+    {
+      "id": "sodas_two_people",
+      "op": "multiply",
+      "args": [
+        "two_people",
+        4
+      ],
+      "unit": "sodas",
+      "description": "sodas consumed by two people"
+    },
+    {
+      "id": "sodas_one_person",
+      "op": "multiply",
+      "args": [
+        "one_person",
+        5
+      ],
+      "unit": "sodas",
+      "description": "sodas consumed by one person"
+    },
+    {
+      "id": "total_sodas_consumed",
+      "op": "add",
+      "args": [
+        "sodas_half_people",
+        "sodas_two_people"
+      ],
+      "unit": "sodas",
+      "description": "total sodas consumed by half and two people"
+    },
+    {
+      "id": "total_sodas_consumed_final",
+      "op": "add",
+      "args": [
+        "total_sodas_consumed",
+        "sodas_one_person"
+      ],
+      "unit": "sodas",
+      "description": "total sodas consumed by all"
+    },
+    {
+      "id": "sodas_left_over",
+      "op": "subtract",
+      "args": [
+        "total_sodas",
+        "total_sodas_consumed_final"
+      ],
+      "unit": "sodas",
+      "description": "sodas left over after the party"
+    }
+  ],
+  "target": "sodas_left_over",
+  "answer_unit": "sodas"
+}

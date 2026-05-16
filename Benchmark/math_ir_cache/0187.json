@@ -1,0 +1,68 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "lefty_score",
+      "value": 20,
+      "unit": "points",
+      "source": "Lefty scores 20 points"
+    },
+    {
+      "id": "righty_score_multiplier",
+      "value": 0.5,
+      "unit": "ratio",
+      "source": "Righty scores half as many as Lefty"
+    },
+    {
+      "id": "other_teammate_score_multiplier",
+      "value": 6,
+      "unit": "ratio",
+      "source": "other teammate scores 6 times as much as Righty"
+    }
+  ],
+  "steps": [
+    {
+      "id": "righty_score",
+      "op": "multiply",
+      "args": [
+        "lefty_score",
+        "righty_score_multiplier"
+      ],
+      "unit": "points",
+      "description": "Righty's score is half of Lefty's"
+    },
+    {
+      "id": "other_teammate_score",
+      "op": "multiply",
+      "args": [
+        "righty_score",
+        "other_teammate_score_multiplier"
+      ],
+      "unit": "points",
+      "description": "Other teammate's score is 6 times Righty's"
+    },
+    {
+      "id": "total_score",
+      "op": "add",
+      "args": [
+        "lefty_score",
+        "righty_score",
+        "other_teammate_score"
+      ],
+      "unit": "points",
+      "description": "Total score of the team"
+    },
+    {
+      "id": "average_score",
+      "op": "divide",
+      "args": [
+        "total_score",
+        3
+      ],
+      "unit": "points",
+      "description": "Average score per player on the team"
+    }
+  ],
+  "target": "average_score",
+  "answer_unit": "points"
+}

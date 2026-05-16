@@ -1,0 +1,57 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "we_the_people_cows",
+      "value": 17,
+      "unit": "cows",
+      "source": "17 cows"
+    },
+    {
+      "id": "happy_good_healthy_family_extra_cows",
+      "value": 2,
+      "unit": "cows",
+      "source": "two more than"
+    },
+    {
+      "id": "happy_good_healthy_family_cows_multiplier",
+      "value": 3,
+      "unit": "ratio",
+      "source": "three times the number of cows"
+    }
+  ],
+  "steps": [
+    {
+      "id": "happy_good_healthy_family_cows",
+      "op": "add",
+      "args": [
+        "happy_good_healthy_family_cows_multiplier",
+        "we_the_people_cows"
+      ],
+      "unit": "cows",
+      "description": "three times the number of cows We the People has"
+    },
+    {
+      "id": "happy_good_healthy_family_total_cows",
+      "op": "add",
+      "args": [
+        "happy_good_healthy_family_cows",
+        "happy_good_healthy_family_extra_cows"
+      ],
+      "unit": "cows",
+      "description": "total cows of Happy Good Healthy Family"
+    },
+    {
+      "id": "total_cows_at_ranch",
+      "op": "add",
+      "args": [
+        "we_the_people_cows",
+        "happy_good_healthy_family_total_cows"
+      ],
+      "unit": "cows",
+      "description": "total cows at the ranch"
+    }
+  ],
+  "target": "total_cows_at_ranch",
+  "answer_unit": "cows"
+}

@@ -1,0 +1,53 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_students",
+      "value": 260,
+      "unit": "students",
+      "source": "total number of students is 260"
+    },
+    {
+      "id": "boys_ratio",
+      "value": 5,
+      "unit": "ratio",
+      "source": "ratio of boys to girls is 5"
+    },
+    {
+      "id": "girls_ratio",
+      "value": 8,
+      "unit": "ratio",
+      "source": "ratio of boys to girls is 8"
+    },
+    {
+      "id": "total_ratio",
+      "value": 13,
+      "unit": "ratio",
+      "source": "total ratio is 5 + 8"
+    }
+  ],
+  "steps": [
+    {
+      "id": "girls_count",
+      "op": "divide",
+      "args": [
+        "total_students",
+        "total_ratio"
+      ],
+      "unit": "students",
+      "description": "find the value of one part of the ratio"
+    },
+    {
+      "id": "girls",
+      "op": "multiply",
+      "args": [
+        "girls_count",
+        "girls_ratio"
+      ],
+      "unit": "students",
+      "description": "calculate the number of girls in the class"
+    }
+  ],
+  "target": "girls",
+  "answer_unit": "students"
+}

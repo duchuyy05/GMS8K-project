@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "cookies_per_batch",
+      "value": 12,
+      "unit": "cookies",
+      "source": "each batch contains 12 cookies"
+    },
+    {
+      "id": "total_batches",
+      "value": 3,
+      "unit": "batches",
+      "source": "she made three batches"
+    },
+    {
+      "id": "total_people",
+      "value": 4,
+      "unit": "people",
+      "source": "her family has 4 total people"
+    },
+    {
+      "id": "chips_per_cookie",
+      "value": 2,
+      "unit": "chips",
+      "source": "each cookie contains 2 chocolate chips"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_cookies",
+      "op": "multiply",
+      "args": [
+        "cookies_per_batch",
+        "total_batches"
+      ],
+      "unit": "cookies",
+      "description": "total cookies made"
+    },
+    {
+      "id": "cookies_per_person",
+      "op": "divide",
+      "args": [
+        "total_cookies",
+        "total_people"
+      ],
+      "unit": "cookies",
+      "description": "cookies each family member gets"
+    },
+    {
+      "id": "chips_per_person",
+      "op": "multiply",
+      "args": [
+        "cookies_per_person",
+        "chips_per_cookie"
+      ],
+      "unit": "chips",
+      "description": "total chocolate chips each family member eats"
+    }
+  ],
+  "target": "chips_per_person",
+  "answer_unit": "chips"
+}

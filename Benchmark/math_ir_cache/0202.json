@@ -1,0 +1,41 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "middle_school_allowance",
+      "value": 10,
+      "unit": "dollars",
+      "source": "$2 more than $8"
+    },
+    {
+      "id": "senior_year_allowance",
+      "value": 25,
+      "unit": "dollars",
+      "source": "$5 more than twice her middle school allowance"
+    }
+  ],
+  "steps": [
+    {
+      "id": "allowance_increase",
+      "op": "subtract",
+      "args": [
+        "senior_year_allowance",
+        "middle_school_allowance"
+      ],
+      "unit": "dollars",
+      "description": "increase in allowance from middle school to senior year"
+    },
+    {
+      "id": "percentage_increase",
+      "op": "percent_of",
+      "args": [
+        "allowance_increase",
+        "middle_school_allowance"
+      ],
+      "unit": "percent",
+      "description": "percentage increase in allowance"
+    }
+  ],
+  "target": "percentage_increase",
+  "answer_unit": "percent"
+}

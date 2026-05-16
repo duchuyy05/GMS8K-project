@@ -1,0 +1,47 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "total_pancakes",
+      "value": 21,
+      "unit": "pancakes",
+      "source": "recipe makes 21 pancakes"
+    },
+    {
+      "id": "eaten_by_bobby",
+      "value": 5,
+      "unit": "pancakes",
+      "source": "Bobby ate 5 pancakes"
+    },
+    {
+      "id": "eaten_by_dog",
+      "value": 7,
+      "unit": "pancakes",
+      "source": "dog ate 7 pancakes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_eaten",
+      "op": "add",
+      "args": [
+        "eaten_by_bobby",
+        "eaten_by_dog"
+      ],
+      "unit": "pancakes",
+      "description": "total pancakes eaten by Bobby and the dog"
+    },
+    {
+      "id": "pancakes_left",
+      "op": "subtract",
+      "args": [
+        "total_pancakes",
+        "total_eaten"
+      ],
+      "unit": "pancakes",
+      "description": "pancakes left after eating"
+    }
+  ],
+  "target": "pancakes_left",
+  "answer_unit": "pancakes"
+}

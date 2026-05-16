@@ -1,0 +1,63 @@
+{
+  "version": "math_ir_v1",
+  "variables": [
+    {
+      "id": "manager_salary",
+      "value": 5,
+      "unit": "dollars",
+      "source": "daily salary of the manager is $5"
+    },
+    {
+      "id": "clerk_salary",
+      "value": 2,
+      "unit": "dollars",
+      "source": "daily salary of the clerk is $2"
+    },
+    {
+      "id": "num_managers",
+      "value": 2,
+      "unit": "managers",
+      "source": "2 managers employed"
+    },
+    {
+      "id": "num_clerks",
+      "value": 3,
+      "unit": "clerks",
+      "source": "3 clerks employed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "total_manager_salary",
+      "op": "multiply",
+      "args": [
+        "manager_salary",
+        "num_managers"
+      ],
+      "unit": "dollars",
+      "description": "total salary for managers"
+    },
+    {
+      "id": "total_clerk_salary",
+      "op": "multiply",
+      "args": [
+        "clerk_salary",
+        "num_clerks"
+      ],
+      "unit": "dollars",
+      "description": "total salary for clerks"
+    },
+    {
+      "id": "total_daily_salary",
+      "op": "add",
+      "args": [
+        "total_manager_salary",
+        "total_clerk_salary"
+      ],
+      "unit": "dollars",
+      "description": "total daily salary of all employees"
+    }
+  ],
+  "target": "total_daily_salary",
+  "answer_unit": "dollars"
+}
